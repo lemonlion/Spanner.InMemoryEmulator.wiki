@@ -32,6 +32,9 @@ Starting with 1.0, the public API follows [Semantic Versioning](https://semver.o
 
 | Version | Notes |
 |---------|-------|
+| 1.0.8 | Major feature parity push: QUALIFY clause, generated/default column enforcement, ALTER TABLE ALTER COLUMN/ADD CONSTRAINT/DROP CONSTRAINT/SET ON DELETE, IF EXISTS/IF NOT EXISTS for CREATE/DROP TABLE/INDEX, JSON conversion functions (BOOL/INT64/FLOAT64/STRING/LAX_*), trig functions, vector distance, NET.* functions, Base32/Base64, GENERATE_UUID, STDDEV/VARIANCE, ARRAY_IS_DISTINCT, JSON_ARRAY/JSON_OBJECT/JSON_STRIP_NULLS, SAFE. prefix, 64 new integration tests |
+| 1.0.7 | Added 50+ SQL functions, SAFE prefix, QUALIFY parser, statistical aggregates |
+| 1.0.6 | Bug fixes and test coverage improvements |
 | 1.0.5 | Fixed EXTRACT/TIMESTAMP_TRUNC timezone defaults, Go emulator trait tagging, CI workflow fixes |
 | 1.0.4 | Tagged 114 Go emulator unsupported tests |
 | 1.0.3 | CI database creation fix |

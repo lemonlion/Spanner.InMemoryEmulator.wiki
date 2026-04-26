@@ -1,10 +1,10 @@
 # SQL Queries
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
+> **Applies to**: Spanner.InMemoryEmulator v1.0.8+
 
 ## Overview
 
-The emulator includes a comprehensive GoogleSQL parser and query executor built with [Superpower](https://github.com/datalust/superpower) parser combinators. It supports 100+ built-in functions and all major query constructs.
+The emulator includes a comprehensive GoogleSQL parser and query executor built with [Superpower](https://github.com/datalust/superpower) parser combinators. It supports 160+ built-in functions and all major query constructs.
 
 ## Supported Syntax
 
@@ -58,7 +58,7 @@ GROUP BY category
 HAVING COUNT(*) > 1
 ```
 
-Additional aggregate functions: `COUNT(DISTINCT)`, `ANY_VALUE`, `ARRAY_AGG`, `STRING_AGG`, `COUNTIF`, `LOGICAL_AND`, `LOGICAL_OR`, `BIT_AND`, `BIT_OR`, `BIT_XOR`.
+Additional aggregate functions: `COUNT(DISTINCT)`, `ANY_VALUE`, `ARRAY_AGG`, `STRING_AGG`, `COUNTIF`, `LOGICAL_AND`, `LOGICAL_OR`, `BIT_AND`, `BIT_OR`, `BIT_XOR`, `STDDEV`, `STDDEV_SAMP`, `VAR_SAMP`, `VARIANCE`, `ARRAY_CONCAT_AGG`.
 
 ### Subqueries
 
@@ -107,6 +107,16 @@ FROM Players
 
 Supported window functions: `ROW_NUMBER`, `RANK`, `DENSE_RANK`, `LAG`, `LEAD`, `FIRST_VALUE`, `LAST_VALUE`, and all aggregate functions (`SUM`, `AVG`, `COUNT`, `MIN`, `MAX`) with `OVER` clauses.
 
+### QUALIFY
+
+```sql
+-- Filter rows after window function evaluation
+SELECT Name, Score,
+    RANK() OVER (ORDER BY Score DESC) AS rk
+FROM Players
+QUALIFY RANK() OVER (ORDER BY Score DESC) <= 3
+```
+
 ### UNNEST
 
 ```sql
@@ -145,15 +155,18 @@ cmd.Parameters.Add("name", SpannerDbType.String, "Alice");
 See the [Features](Features) page for the complete list of supported functions across all categories:
 
 - **String**: 30+ functions (LENGTH, SUBSTR, CONCAT, REGEXP_CONTAINS, FORMAT, etc.)
-- **Math**: 25+ functions (ABS, ROUND, SQRT, POW, SAFE_DIVIDE, etc.)
+- **Math**: 30+ functions (ABS, ROUND, SQRT, POW, SAFE_DIVIDE, SIN, COS, TAN, etc.)
 - **Date/Time**: 25+ functions (EXTRACT, TIMESTAMP_ADD, FORMAT_TIMESTAMP, etc.)
-- **Aggregate**: 15+ functions (COUNT, SUM, AVG, ARRAY_AGG, STRING_AGG, etc.)
-- **Array**: 6 functions (ARRAY_LENGTH, ARRAY_CONCAT, GENERATE_ARRAY, etc.)
-- **JSON**: 6 functions (JSON_VALUE, JSON_QUERY, TO_JSON_STRING, etc.)
-- **Conversion**: CAST, SAFE_CAST
-- **Conditional**: COALESCE, IFNULL, NULLIF, IF, CASE
+- **Aggregate**: 20+ functions (COUNT, SUM, AVG, ARRAY_AGG, STDDEV, VARIANCE, etc.)
+- **Array**: 8+ functions (ARRAY_LENGTH, ARRAY_CONCAT, GENERATE_ARRAY, ARRAY_IS_DISTINCT, etc.)
+- **JSON**: 15+ functions (JSON_VALUE, JSON_QUERY, TO_JSON_STRING, BOOL, INT64, FLOAT64, STRING, LAX_*, JSON_ARRAY, JSON_OBJECT, JSON_STRIP_NULLS, etc.)
+- **Conversion**: CAST, SAFE_CAST, TO_BASE64, FROM_BASE64, TO_BASE32, FROM_BASE32
+- **Conditional**: COALESCE, IFNULL, NULLIF, IF, CASE, GENERATE_UUID
+- **SAFE. prefix**: Wraps any function to return NULL on error instead of failing
 - **Sequence**: GET_NEXT_SEQUENCE_VALUE, GET_INTERNAL_SEQUENCE_STATE
 - **Window**: ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, FIRST_VALUE, LAST_VALUE
+- **NET**: NET.HOST, NET.PUBLIC_SUFFIX, NET.REG_DOMAIN, NET.IP_FROM_STRING, NET.IP_TO_STRING, NET.SAFE_IP_FROM_STRING
+- **Vector**: COSINE_DISTANCE, EUCLIDEAN_DISTANCE, DOT_PRODUCT
 
 ## Known Limitations
 

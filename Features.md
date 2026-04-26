@@ -1,6 +1,6 @@
 # Feature Matrix
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.5+
+> **Applies to**: Spanner.InMemoryEmulator v1.0.8+
 
 ## Overview
 
@@ -32,9 +32,13 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | Feature | Status | Notes |
 |---------|--------|-------|
 | CREATE TABLE | ✅ Supported | Full column defs, NOT NULL, DEFAULT, MAX_LENGTH, generated columns |
+| CREATE TABLE IF NOT EXISTS | ✅ Supported | No-op if table already exists |
 | DROP TABLE | ✅ Supported | |
+| DROP TABLE IF EXISTS | ✅ Supported | No-op if table doesn't exist |
 | ALTER TABLE ADD COLUMN | ✅ Supported | |
+| ALTER TABLE ALTER COLUMN | ✅ Supported | Change type, nullability, default, generated expression |
 | ALTER TABLE DROP COLUMN | ✅ Supported | |
+| ALTER TABLE SET ON DELETE | ✅ Supported | Change cascade behavior on interleaved tables |
 | Interleaved tables | ✅ Supported | Parent–child relationships, ON DELETE CASCADE/NO ACTION |
 | ALLOW_COMMIT_TIMESTAMP | ✅ Supported | |
 | Generated columns (stored) | ✅ Supported | Expression evaluation at write time |
@@ -45,9 +49,11 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | Feature | Status | Notes |
 |---------|--------|-------|
 | CREATE INDEX | ✅ Supported | Including sort direction (ASC/DESC) |
+| CREATE INDEX IF NOT EXISTS | ✅ Supported | No-op if index already exists |
 | CREATE UNIQUE INDEX | ✅ Supported | Constraint enforcement on writes |
 | CREATE NULL_FILTERED INDEX | ✅ Supported | |
 | DROP INDEX | ✅ Supported | |
+| DROP INDEX IF EXISTS | ✅ Supported | No-op if index doesn't exist |
 
 ### Views & Sequences
 
@@ -67,6 +73,8 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | UNIQUE (via unique indexes) | ✅ Supported | |
 | CHECK constraints | ✅ Supported | |
 | FOREIGN KEY | ✅ Supported | With referential actions |
+| ALTER TABLE ADD CONSTRAINT | ✅ Supported | Add CHECK or FOREIGN KEY constraints |
+| ALTER TABLE DROP CONSTRAINT | ✅ Supported | Remove named constraints |
 
 ### Not Yet Supported
 
@@ -152,6 +160,7 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | INTERSECT ALL / INTERSECT DISTINCT | ✅ Supported | |
 | EXCEPT ALL / EXCEPT DISTINCT | ✅ Supported | |
 | Window functions | ✅ Supported | ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, FIRST_VALUE, LAST_VALUE, SUM/AVG/COUNT/MIN/MAX OVER |
+| QUALIFY | ✅ Supported | Filter rows after window function evaluation |
 | UNNEST | ✅ Supported | Array expansion, IN UNNEST |
 | STRUCT constructors | ✅ Supported | Named and positional fields |
 | Array subscript access | ✅ Supported | `arr[OFFSET(0)]`, `arr[ORDINAL(1)]` |
@@ -276,6 +285,8 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | GREATEST, LEAST | ✅ |
 | DIV, IEEE_DIVIDE | ✅ |
 | SAFE_DIVIDE, SAFE_NEGATE, SAFE_ADD, SAFE_SUBTRACT, SAFE_MULTIPLY | ✅ |
+| SIN, COS, TAN, ASIN, ACOS, ATAN, ATAN2 | ✅ |
+| SINH, COSH, TANH, ASINH, ACOSH, ATANH | ✅ |
 | SQRT, POW, EXP | ✅ |
 | LN, LOG, LOG10 | ✅ |
 | IS_NAN, IS_INF | ✅ |
@@ -311,6 +322,9 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | COUNTIF | ✅ |
 | LOGICAL_AND, LOGICAL_OR | ✅ |
 | BIT_AND, BIT_OR, BIT_XOR | ✅ |
+| STDDEV, STDDEV_SAMP | ✅ |
+| VAR_SAMP, VARIANCE | ✅ |
+| ARRAY_CONCAT_AGG | ✅ |
 
 ### Array Functions
 
@@ -322,6 +336,7 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | ARRAY_REVERSE | ✅ |
 | GENERATE_ARRAY | ✅ |
 | ARRAY_INCLUDES | ✅ |
+| ARRAY_IS_DISTINCT | ✅ |
 
 ### JSON Functions
 
@@ -333,6 +348,14 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | JSON_TYPE | ✅ |
 | TO_JSON, TO_JSON_STRING | ✅ |
 | PARSE_JSON | ✅ |
+| BOOL (JSON conversion) | ✅ |
+| INT64 (JSON conversion) | ✅ |
+| FLOAT64 (JSON conversion) | ✅ |
+| STRING (JSON conversion) | ✅ |
+| LAX_BOOL, LAX_INT64, LAX_FLOAT64, LAX_STRING | ✅ |
+| JSON_ARRAY | ✅ |
+| JSON_OBJECT | ✅ |
+| JSON_STRIP_NULLS | ✅ |
 
 ### Conversion & Conditional Functions
 
@@ -343,6 +366,10 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | IFNULL, NULLIF | ✅ |
 | IF | ✅ |
 | CASE WHEN ... THEN ... END | ✅ |
+| GENERATE_UUID | ✅ |
+| TO_BASE64, FROM_BASE64 | ✅ |
+| TO_BASE32, FROM_BASE32 | ✅ |
+| SAFE. prefix | ✅ |
 
 ### Sequence Functions
 
@@ -381,6 +408,25 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | ARRAY | ✅ Supported | All element types |
 | STRUCT | ✅ Supported | Named and positional fields |
 | NULL semantics | ✅ Supported | Three-valued logic (TRUE/FALSE/NULL) |
+
+### NET Functions
+
+| Function | Status |
+|----------|--------|
+| NET.HOST | ✅ |
+| NET.PUBLIC_SUFFIX | ✅ |
+| NET.REG_DOMAIN | ✅ |
+| NET.IP_FROM_STRING | ✅ |
+| NET.IP_TO_STRING | ✅ |
+| NET.SAFE_IP_FROM_STRING | ✅ |
+
+### Vector Functions
+
+| Function | Status |
+|----------|--------|
+| COSINE_DISTANCE | ✅ |
+| EUCLIDEAN_DISTANCE | ✅ |
+| DOT_PRODUCT | ✅ |
 
 ## Not Applicable
 
