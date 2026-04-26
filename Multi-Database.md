@@ -1,6 +1,6 @@
 # Multi-Database
 
-> **Applies to**: Spanner.InMemoryEmulator v0.1.0+ (Planned)
+> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
 
 ## Overview
 

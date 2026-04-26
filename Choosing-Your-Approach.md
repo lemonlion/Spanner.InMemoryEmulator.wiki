@@ -1,6 +1,6 @@
 # Choosing Your Approach
 
-> **Applies to**: Spanner.InMemoryEmulator v0.1.0+
+> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
 
 ## Overview
 

@@ -1,6 +1,6 @@
 # Unit Testing
 
-> **Applies to**: Spanner.InMemoryEmulator v0.1.0+
+> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
 
 ## Overview
 
@@ -82,9 +82,20 @@ dotnet test --filter "Category=DDL"
 # Against Docker emulator
 $env:SPANNER_TEST_TARGET = "Emulator"
 dotnet test --filter "Target!=InMemoryOnly"
+
+# Against real Cloud Spanner (requires GCP credentials)
+$env:SPANNER_TEST_TARGET = "CloudSpanner"
+$env:GCP_PROJECT_ID = "your-project"
+$env:SPANNER_INSTANCE_ID = "your-instance"
+$env:SPANNER_DATABASE_ID = "test-manual"
+$env:GOOGLE_APPLICATION_CREDENTIALS = "path/to/sa-key.json"
+dotnet test --filter "Target!=InMemoryOnly"
 ```
+
+> See the [CI/CD](CI-CD) page for automated Cloud Spanner testing via GitHub Actions.
 
 ## See Also
 
 - [Seeding Data](Seeding-Data) — Test data patterns
 - [Fault Injection](Fault-Injection) — Error simulation
+- [CI/CD](CI-CD) — Automated testing workflows

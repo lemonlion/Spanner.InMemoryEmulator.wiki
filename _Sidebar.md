@@ -27,6 +27,7 @@
 
 **Reference**
 - [API Reference](API-Reference)
+- [CI/CD](CI-CD)
 - [Glossary](Glossary)
 - [Known Limitations](Known-Limitations)
 - [Troubleshooting](Troubleshooting)

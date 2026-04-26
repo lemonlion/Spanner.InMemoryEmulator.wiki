@@ -1,6 +1,6 @@
 # Migration Guide
 
-> **Applies to**: Spanner.InMemoryEmulator v0.1.0+
+> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
 
 ## Migrating from Docker Spanner Emulator
 
@@ -55,9 +55,9 @@ using var connection = server.CreateConnection();
 | Cleanup | `docker rm -f` | `server.Dispose()` |
 | Instance/DB creation | REST API | Automatic |
 
-### Feature Parity Gaps
+### Feature Parity
 
-Check the [Features](Features) page for current implementation status. If a feature you rely on is not yet implemented, you may need to keep the Docker emulator for those specific tests.
+The in-memory emulator covers the vast majority of Spanner features. Check the [Features](Features) page for the full matrix. The main gaps are stale reads, change streams, and THEN RETURN — if your tests rely on these, keep the Docker emulator for those specific tests.
 
 ## See Also
 

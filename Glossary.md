@@ -1,6 +1,6 @@
 # Glossary
 
-> **Applies to**: Spanner.InMemoryEmulator v0.1.0+
+> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
 
 ## Spanner-Specific Terms
 
@@ -33,4 +33,5 @@
 | **FakeSpannerServer** | The in-process gRPC server that implements the Spanner API. Real `SpannerConnection` instances connect to it via localhost. |
 | **FakeSpannerService** | The gRPC service implementation (`Spanner.SpannerBase`) that handles incoming RPCs and routes them to the in-memory database. |
 | **Fault Injection** | A testing mechanism that allows simulating gRPC errors (ABORTED, UNAVAILABLE, etc.) by providing a delegate on `FakeSpannerService`. |
-| **InMemoryOnly** | A test trait indicating the test only runs against the in-memory emulator due to a known behavioral divergence from real Spanner. |
+| **GoEmulatorUnsupported** | A test trait indicating the test passes on the in-memory emulator (and real GCP Spanner) but fails on the official Go-based Docker emulator due to known gaps. |
+| **InMemoryOnly** | A test trait indicating the test only runs against the in-memory emulator because it requires internal API access (e.g., `InMemorySpannerStore`, `FaultInjector` internals). |

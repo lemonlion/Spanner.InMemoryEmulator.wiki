@@ -1,38 +1,26 @@
 # Beta
 
-> **Applies to**: Spanner.InMemoryEmulator v0.x.x (pre-release)
+> **Note**: Spanner.InMemoryEmulator is now **stable** at v1.0.5. This page is retained for historical reference.
 
-## Pre-Release Disclaimer
+## Pre-Release History
 
-Spanner.InMemoryEmulator is currently in **beta**. The API surface is stabilizing but may change in minor version bumps before 1.0.
+Prior to v1.0.0, the package was in beta with the following caveats:
 
-### What This Means
+- API changes between 0.x versions were possible
+- Feature coverage was still expanding
 
-- **API changes**: Public types, method signatures, and options may change between 0.x versions
-- **Feature gaps**: Not all Spanner features are implemented yet (see [Features](Features) for the current matrix)
-- **Behavioral divergences**: Some edge cases may not match real Spanner behavior (see [Known Limitations](Known-Limitations))
+## Current Status
 
-### What Works Today
+As of v1.0.0+, the project follows [Semantic Versioning](https://semver.org/):
 
-- Session management (CreateSession, BatchCreateSessions, DeleteSession)
-- Schema definition (CREATE TABLE, DROP TABLE, ALTER TABLE)
-- Basic mutations (Insert, Update, Delete, InsertOrUpdate, Replace)
-- SQL queries (SELECT with WHERE, ORDER BY, LIMIT)
-- DML statements (INSERT, UPDATE, DELETE)
-- Transactions (read-write, read-only, retry-on-abort)
-- DI integration (`AddInMemorySpanner()`)
+- **Patch** (`1.0.x`): Bug fixes only
+- **Minor** (`1.x.0`): New features, backward compatible
+- **Major** (`x.0.0`): Breaking changes (with migration guide)
 
-### What's Coming
-
-See the [Features](Features) page for the full roadmap.
+See [What's New in 1.0](Whats-New-In-1.0) for the full feature set and the [Features](Features) page for the current matrix.
 
 ### Reporting Issues
 
 - **Bugs**: Open an issue on [GitHub](https://github.com/lemonlion/Spanner.InMemoryEmulator/issues)
 - **Feature requests**: Open an issue with the `enhancement` label
-- **Behavioral divergences**: If you find a case where the emulator behaves differently from real Spanner, we want to know
-
-### Versioning
-
-- `0.x.y` — Pre-release, API may change on minor bumps
-- `1.0.0` — Planned when Phases 1-7 are complete (sessions, DDL, mutations, queries, DML, transactions, DI)
+- **Behavioral divergences**: If you find a case where the emulator behaves differently from real Spanner, please report it

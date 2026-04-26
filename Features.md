@@ -1,111 +1,404 @@
 # Feature Matrix
 
-> **Applies to**: Spanner.InMemoryEmulator v0.1.0+
+> **Applies to**: Spanner.InMemoryEmulator v1.0.5+
 
 ## Overview
 
-This page tracks the implementation status of Spanner features in the in-memory emulator.
+This page tracks the implementation status of Spanner features in the in-memory emulator. The emulator covers the vast majority of the Google Cloud Spanner gRPC surface area, with over 5,000 integration tests and 300+ unit tests verifying behavioral parity.
 
 | Status | Meaning |
 |--------|---------|
-| Supported | Fully implemented and tested |
-| Partial | Basic functionality works, some edge cases pending |
-| Planned | On the roadmap, not yet implemented |
+| ✅ Supported | Fully implemented and tested |
+| ⚠️ Partial | Basic functionality works, some edge cases pending |
+| 🔲 Planned | On the roadmap, not yet implemented |
 | N/A | Not applicable to an in-memory emulator |
 
-## Features
+---
 
-### Session Management
+## Session Management
 
-| Feature | Status | Phase |
+| Feature | Status | Notes |
 |---------|--------|-------|
-| CreateSession | Planned | 1 |
-| BatchCreateSessions | Planned | 1 |
-| GetSession | Planned | 1 |
-| DeleteSession | Planned | 1 |
-| ListSessions | Planned | 1 |
-| Multiplexed sessions | Planned | 17c |
+| CreateSession | ✅ Supported | |
+| BatchCreateSessions | ✅ Supported | Multiplexed sessions supported |
+| GetSession | ✅ Supported | |
+| DeleteSession | ✅ Supported | |
+| ListSessions | ✅ Supported | |
 
-### DDL (Schema)
+## DDL (Schema)
 
-| Feature | Status | Phase |
+### Tables
+
+| Feature | Status | Notes |
 |---------|--------|-------|
-| CREATE TABLE | Planned | 2 |
-| DROP TABLE | Planned | 2 |
-| ALTER TABLE ADD COLUMN | Planned | 2 |
-| ALTER TABLE DROP COLUMN | Planned | 2 |
-| CREATE INDEX | Planned | 11 |
-| CREATE UNIQUE INDEX | Planned | 11 |
-| CREATE NULL_FILTERED INDEX | Planned | 11 |
-| CREATE VIEW | Planned | 13 |
-| CREATE SEQUENCE | Planned | 13 |
-| CREATE CHANGE STREAM | Planned | 17d |
+| CREATE TABLE | ✅ Supported | Full column defs, NOT NULL, DEFAULT, MAX_LENGTH, generated columns |
+| DROP TABLE | ✅ Supported | |
+| ALTER TABLE ADD COLUMN | ✅ Supported | |
+| ALTER TABLE DROP COLUMN | ✅ Supported | |
+| Interleaved tables | ✅ Supported | Parent–child relationships, ON DELETE CASCADE/NO ACTION |
+| ALLOW_COMMIT_TIMESTAMP | ✅ Supported | |
+| Generated columns (stored) | ✅ Supported | Expression evaluation at write time |
+| Default values | ✅ Supported | DEFAULT expressions on columns |
 
-### Mutations
+### Indexes
 
-| Feature | Status | Phase |
+| Feature | Status | Notes |
 |---------|--------|-------|
-| Insert | Planned | 3 |
-| Update | Planned | 3 |
-| Delete | Planned | 3 |
-| InsertOrUpdate | Planned | 3 |
-| Replace | Planned | 3 |
-| Delete (key range) | Planned | 3 |
+| CREATE INDEX | ✅ Supported | Including sort direction (ASC/DESC) |
+| CREATE UNIQUE INDEX | ✅ Supported | Constraint enforcement on writes |
+| CREATE NULL_FILTERED INDEX | ✅ Supported | |
+| DROP INDEX | ✅ Supported | |
 
-### SQL Queries
+### Views & Sequences
 
-| Feature | Status | Phase |
+| Feature | Status | Notes |
 |---------|--------|-------|
-| SELECT * | Planned | 4 |
-| SELECT columns | Planned | 4 |
-| WHERE | Planned | 4 |
-| ORDER BY | Planned | 4 |
-| LIMIT / OFFSET | Planned | 4 |
-| Parameterized queries | Planned | 4 |
-| JOIN (INNER, LEFT, RIGHT, FULL, CROSS) | Planned | 8 |
-| GROUP BY / HAVING | Planned | 8 |
-| Aggregate functions | Planned | 8 |
-| Subqueries | Planned | 9 |
-| WITH / CTE | Planned | 9 |
-| UNION / INTERSECT / EXCEPT | Planned | 9 |
-| Window functions | Planned | 15 |
-| UNNEST | Planned | 15 |
+| CREATE VIEW | ✅ Supported | SQL_SECURITY_INVOKER, CREATE OR REPLACE |
+| DROP VIEW | ✅ Supported | |
+| CREATE SEQUENCE | ✅ Supported | |
+| DROP SEQUENCE | ✅ Supported | |
 
-### DML
+### Constraints
 
-| Feature | Status | Phase |
+| Feature | Status | Notes |
 |---------|--------|-------|
-| INSERT INTO | Planned | 5 |
-| UPDATE SET WHERE | Planned | 5 |
-| DELETE FROM WHERE | Planned | 5 |
-| INSERT OR IGNORE / UPDATE | Planned | 10 |
-| THEN RETURN | Planned | 10 |
-| Batch DML | Planned | 10 |
+| PRIMARY KEY (simple & composite) | ✅ Supported | |
+| NOT NULL | ✅ Supported | |
+| UNIQUE (via unique indexes) | ✅ Supported | |
+| CHECK constraints | ✅ Supported | |
+| FOREIGN KEY | ✅ Supported | With referential actions |
 
-### Transactions
+### Not Yet Supported
 
-| Feature | Status | Phase |
+| Feature | Status |
+|---------|--------|
+| CREATE CHANGE STREAM | 🔲 Planned |
+
+## Mutations (gRPC Write API)
+
+| Feature | Status | Notes |
 |---------|--------|-------|
-| Read-write transactions | Planned | 6 |
-| Read-only transactions | Planned | 6 |
-| Rollback | Planned | 6 |
-| Retry-on-abort | Planned | 6 |
-| Commit timestamps | Planned | 14 |
-| Stale reads | Planned | 14 |
+| Insert | ✅ Supported | Fails if PK exists |
+| Update | ✅ Supported | Fails if PK doesn't exist |
+| Delete | ✅ Supported | By primary key |
+| InsertOrUpdate | ✅ Supported | Upsert semantics |
+| Replace | ✅ Supported | Full row replacement |
+| Delete (key range) | ✅ Supported | start_closed/open, end_closed/open |
 
-### DI Integration
+## SQL Queries
 
-| Feature | Status | Phase |
+### Core Clauses
+
+| Feature | Status | Notes |
 |---------|--------|-------|
-| AddInMemorySpanner() | Planned | 7 |
-| OnServerCreated callback | Planned | 7 |
-| OnDatabaseCreated callback | Planned | 7 |
+| SELECT / SELECT * | ✅ Supported | Column aliasing (AS) |
+| SELECT DISTINCT | ✅ Supported | |
+| FROM | ✅ Supported | Single and multiple tables, table aliases |
+| WHERE | ✅ Supported | Full predicate support |
+| ORDER BY | ✅ Supported | ASC/DESC, multiple columns |
+| LIMIT / OFFSET | ✅ Supported | |
+| Parameterized queries | ✅ Supported | @param syntax |
+| INFORMATION_SCHEMA | ✅ Supported | TABLES, COLUMNS, INDEXES, INDEX_COLUMNS, TABLE_CONSTRAINTS, CHECK_CONSTRAINTS, SCHEMATA, VIEWS, SEQUENCES, and more |
 
-### Observability
+### Operators
 
-| Feature | Status | Phase |
+| Category | Operators |
+|----------|----------|
+| Comparison | `=`, `!=`, `<>`, `<`, `>`, `<=`, `>=` |
+| Logical | `AND`, `OR`, `NOT` |
+| Arithmetic | `+`, `-`, `*`, `/` |
+| String | `\|\|` (concatenation) |
+| Null | `IS NULL`, `IS NOT NULL`, `IS TRUE`, `IS FALSE` |
+| Range | `BETWEEN ... AND ...` |
+| Set | `IN (...)`, `NOT IN (...)` |
+| Pattern | `LIKE` |
+| Null coalesce | `??` |
+| Ternary | `IF(cond, a, b)`, `CASE WHEN ... THEN ... END` |
+
+### JOINs
+
+| Feature | Status | Notes |
 |---------|--------|-------|
-| Fault injection | Planned | 16 |
-| Request logging | Planned | 16 |
-| Query logging | Planned | 16 |
-| State persistence | Planned | 16 |
+| INNER JOIN | ✅ Supported | |
+| LEFT [OUTER] JOIN | ✅ Supported | |
+| RIGHT [OUTER] JOIN | ✅ Supported | |
+| FULL OUTER JOIN | ✅ Supported | |
+| CROSS JOIN | ✅ Supported | |
+
+### Aggregation
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| GROUP BY | ✅ Supported | |
+| HAVING | ✅ Supported | |
+| COUNT / COUNT(*) / COUNT(DISTINCT) | ✅ Supported | |
+| SUM | ✅ Supported | |
+| AVG | ✅ Supported | |
+| MIN / MAX | ✅ Supported | |
+| ANY_VALUE | ✅ Supported | |
+| ARRAY_AGG | ✅ Supported | |
+| STRING_AGG | ✅ Supported | |
+| COUNTIF | ✅ Supported | |
+| LOGICAL_AND / LOGICAL_OR | ✅ Supported | |
+| BIT_AND / BIT_OR / BIT_XOR | ✅ Supported | |
+
+### Advanced Queries
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| Subqueries (scalar, EXISTS, IN, ARRAY) | ✅ Supported | Including correlated subqueries |
+| WITH / CTE | ✅ Supported | Common Table Expressions |
+| UNION ALL / UNION DISTINCT | ✅ Supported | |
+| INTERSECT ALL / INTERSECT DISTINCT | ✅ Supported | |
+| EXCEPT ALL / EXCEPT DISTINCT | ✅ Supported | |
+| Window functions | ✅ Supported | ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, FIRST_VALUE, LAST_VALUE, SUM/AVG/COUNT/MIN/MAX OVER |
+| UNNEST | ✅ Supported | Array expansion, IN UNNEST |
+| STRUCT constructors | ✅ Supported | Named and positional fields |
+| Array subscript access | ✅ Supported | `arr[OFFSET(0)]`, `arr[ORDINAL(1)]` |
+
+## DML
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| INSERT INTO ... VALUES | ✅ Supported | |
+| INSERT INTO ... SELECT | ✅ Supported | |
+| UPDATE ... SET ... WHERE | ✅ Supported | |
+| DELETE FROM ... WHERE | ✅ Supported | |
+| INSERT OR UPDATE | ✅ Supported | |
+| Batch DML (ExecuteBatchDml) | ✅ Supported | Ordered statement execution |
+| Transaction-level rollback | ✅ Supported | DML undo log on Rollback |
+
+### Not Yet Supported
+
+| Feature | Status |
+|---------|--------|
+| THEN RETURN | 🔲 Planned |
+
+## Transactions
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| Read-write transactions | ✅ Supported | Full commit/rollback, buffered mutations |
+| Read-only transactions | ✅ Supported | Consistent snapshot reads |
+| Partitioned DML | ✅ Supported | |
+| BeginTransaction | ✅ Supported | Inline and explicit |
+| Commit | ✅ Supported | Auto-generated commit timestamp |
+| Rollback | ✅ Supported | DML changes undone |
+| Commit timestamps | ✅ Supported | ALLOW_COMMIT_TIMESTAMP + PENDING_COMMIT_TIMESTAMP() |
+| Retry-on-abort | ✅ Supported | SDK `RunWithRetriableTransactionAsync` works correctly |
+
+### Not Yet Supported
+
+| Feature | Status |
+|---------|--------|
+| Stale reads (exact/max staleness) | 🔲 Planned |
+
+## Read API
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| ExecuteSql | ✅ Supported | |
+| ExecuteStreamingSql | ✅ Supported | Async streaming query results |
+| Read (by key set / key range) | ✅ Supported | Column projection |
+| StreamingRead | ✅ Supported | Async streaming reads |
+| PartitionQuery | ⚠️ Partial | Returns single partition (stub) |
+| PartitionRead | ⚠️ Partial | Returns single partition (stub) |
+
+## Batch Operations
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| ExecuteBatchDml | ✅ Supported | Multiple DML statements in one call |
+| BatchWrite | ✅ Supported | Streaming batch mutations |
+
+## DI Integration
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| `AddInMemorySpanner()` | ✅ Supported | Extension method on IServiceCollection |
+| ProjectId / InstanceId / DatabaseId | ✅ Supported | Configurable connection options |
+| `OnServerCreated` callback | ✅ Supported | Access to FakeSpannerServer for fault injection |
+| `OnDatabaseCreated` callback | ✅ Supported | Schema/data seeding |
+| Multiple databases | ✅ Supported | `AdditionalDatabases` option |
+| `StatePersistenceDirectory` | ✅ Supported | Auto-persist state on dispose |
+
+## Observability & Testing
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| `FaultInjector.Always()` | ✅ Supported | Fail all calls with a status code |
+| `FaultInjector.ForMethod()` | ✅ Supported | Fail specific gRPC methods |
+| `FaultInjector.NTimes()` | ✅ Supported | Fail N times then succeed |
+| `FaultInjector.ForMethodNTimes()` | ✅ Supported | Target method + count |
+| Custom fault lambda | ✅ Supported | `(methodName, request) => RpcException?` |
+| `RequestLog` | ✅ Supported | All gRPC calls recorded |
+| `SqlLog` | ✅ Supported | All executed SQL statements recorded |
+| `ClearLogs()` | ✅ Supported | Reset between tests |
+| `ExportState()` / `ImportState()` | ✅ Supported | JSON state export/import |
+| `ExportStateToFile()` / `ImportStateFromFile()` | ✅ Supported | File-based convenience |
+| Auto-persist on dispose | ✅ Supported | Via `StatePersistenceDirectory` |
+
+## SQL Functions (100+)
+
+### String Functions (30+)
+
+| Function | Status |
+|----------|--------|
+| LENGTH, CHAR_LENGTH, CHARACTER_LENGTH | ✅ |
+| BYTE_LENGTH | ✅ |
+| LOWER, UPPER | ✅ |
+| TRIM, LTRIM, RTRIM | ✅ |
+| CONCAT | ✅ |
+| STARTS_WITH, ENDS_WITH | ✅ |
+| CONTAINS_SUBSTR | ✅ |
+| SUBSTR, SUBSTRING | ✅ |
+| REPLACE | ✅ |
+| REVERSE | ✅ |
+| STRPOS, INSTR | ✅ |
+| SPLIT | ✅ |
+| LPAD, RPAD | ✅ |
+| REPEAT | ✅ |
+| FORMAT | ✅ |
+| REGEXP_CONTAINS, REGEXP_EXTRACT, REGEXP_REPLACE | ✅ |
+| LEFT, RIGHT | ✅ |
+| TO_HEX, FROM_HEX | ✅ |
+| ASCII, CHR, UNICODE | ✅ |
+| SOUNDEX | ✅ |
+| INITCAP | ✅ |
+| TRANSLATE | ✅ |
+
+### Math Functions (25+)
+
+| Function | Status |
+|----------|--------|
+| ABS, MOD, SIGN | ✅ |
+| CEIL, FLOOR, ROUND, TRUNC | ✅ |
+| GREATEST, LEAST | ✅ |
+| DIV, IEEE_DIVIDE | ✅ |
+| SAFE_DIVIDE, SAFE_NEGATE, SAFE_ADD, SAFE_SUBTRACT, SAFE_MULTIPLY | ✅ |
+| SQRT, POW, EXP | ✅ |
+| LN, LOG, LOG10 | ✅ |
+| IS_NAN, IS_INF | ✅ |
+| RAND | ✅ |
+| RANGE_BUCKET | ✅ |
+
+### Date/Time Functions (25+)
+
+| Function | Status |
+|----------|--------|
+| CURRENT_TIMESTAMP, CURRENT_DATE | ✅ |
+| TIMESTAMP(), DATE() (constructors) | ✅ |
+| EXTRACT | ✅ |
+| TIMESTAMP_ADD, TIMESTAMP_SUB | ✅ |
+| TIMESTAMP_DIFF, DATE_DIFF | ✅ |
+| TIMESTAMP_TRUNC, DATE_TRUNC | ✅ |
+| DATE_ADD, DATE_SUB | ✅ |
+| FORMAT_TIMESTAMP, FORMAT_DATE | ✅ |
+| PARSE_TIMESTAMP, PARSE_DATE | ✅ |
+| UNIX_SECONDS, UNIX_MILLIS, UNIX_MICROS | ✅ |
+| TIMESTAMP_SECONDS, TIMESTAMP_MILLIS, TIMESTAMP_MICROS | ✅ |
+| PENDING_COMMIT_TIMESTAMP | ✅ |
+
+### Aggregate Functions (15+)
+
+| Function | Status |
+|----------|--------|
+| COUNT, COUNT(*), COUNT(DISTINCT) | ✅ |
+| SUM, AVG, MIN, MAX | ✅ |
+| ANY_VALUE | ✅ |
+| ARRAY_AGG | ✅ |
+| STRING_AGG | ✅ |
+| COUNTIF | ✅ |
+| LOGICAL_AND, LOGICAL_OR | ✅ |
+| BIT_AND, BIT_OR, BIT_XOR | ✅ |
+
+### Array Functions
+
+| Function | Status |
+|----------|--------|
+| ARRAY_LENGTH | ✅ |
+| ARRAY_CONCAT | ✅ |
+| ARRAY_TO_STRING | ✅ |
+| ARRAY_REVERSE | ✅ |
+| GENERATE_ARRAY | ✅ |
+| ARRAY_INCLUDES | ✅ |
+
+### JSON Functions
+
+| Function | Status |
+|----------|--------|
+| JSON_VALUE | ✅ |
+| JSON_QUERY | ✅ |
+| JSON_QUERY_ARRAY | ✅ |
+| JSON_TYPE | ✅ |
+| TO_JSON, TO_JSON_STRING | ✅ |
+| PARSE_JSON | ✅ |
+
+### Conversion & Conditional Functions
+
+| Function | Status |
+|----------|--------|
+| CAST, SAFE_CAST | ✅ |
+| COALESCE | ✅ |
+| IFNULL, NULLIF | ✅ |
+| IF | ✅ |
+| CASE WHEN ... THEN ... END | ✅ |
+
+### Sequence Functions
+
+| Function | Status |
+|----------|--------|
+| GET_NEXT_SEQUENCE_VALUE | ✅ |
+| GET_INTERNAL_SEQUENCE_STATE | ✅ |
+
+### Window Functions
+
+| Function | Status |
+|----------|--------|
+| ROW_NUMBER() OVER | ✅ |
+| RANK() OVER | ✅ |
+| DENSE_RANK() OVER | ✅ |
+| LAG() OVER | ✅ |
+| LEAD() OVER | ✅ |
+| FIRST_VALUE() OVER | ✅ |
+| LAST_VALUE() OVER | ✅ |
+| SUM/AVG/COUNT/MIN/MAX OVER | ✅ |
+
+## Type System
+
+| Type | Status | Notes |
+|---------|--------|-------|
+| BOOL | ✅ Supported | |
+| INT64 | ✅ Supported | |
+| FLOAT32 | ✅ Supported | |
+| FLOAT64 | ✅ Supported | |
+| NUMERIC | ✅ Supported | |
+| STRING | ✅ Supported | With MAX_LENGTH enforcement |
+| BYTES | ✅ Supported | With MAX_LENGTH enforcement |
+| DATE | ✅ Supported | |
+| TIMESTAMP | ✅ Supported | |
+| JSON | ✅ Supported | |
+| ARRAY | ✅ Supported | All element types |
+| STRUCT | ✅ Supported | Named and positional fields |
+| NULL semantics | ✅ Supported | Three-valued logic (TRUE/FALSE/NULL) |
+
+## Not Applicable
+
+These features are not relevant to an in-memory test emulator:
+
+| Feature | Reason |
+|---------|--------|
+| TrueTime / external consistency | In-process; monotonic timestamps used instead |
+| RU / throughput throttling | No request units or rate limiting |
+| Consistency levels | Always serializable (strongest) |
+| Automatic splitting | Single-node in-memory |
+| Client encryption | No encryption at rest or in transit |
+| IAM / authentication | No auth checks |
+| Backup & restore | Not in scope |
+| Spanner Graph / GQL | Not in scope |
+
+## See Also
+
+- [Feature Comparison](Feature-Comparison) — In-Memory vs Docker vs Cloud Spanner
+- [SQL Queries](SQL-Queries) — GoogleSQL syntax reference
+- [Known Limitations](Known-Limitations) — Behavioral divergences

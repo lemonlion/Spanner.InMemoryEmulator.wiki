@@ -1,6 +1,6 @@
 # State Persistence
 
-> **Applies to**: Spanner.InMemoryEmulator v0.1.2+
+> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
 
 ## Overview
 

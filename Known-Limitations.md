@@ -1,6 +1,6 @@
 # Known Limitations
 
-> **Applies to**: Spanner.InMemoryEmulator v0.1.0+
+> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
 
 ## Overview
 
@@ -19,7 +19,10 @@ These features are deliberately not implemented:
 | **Network partition simulation** | In-process; use fault injection for error simulation |
 | **Client encryption** | No encryption at rest or in transit |
 | **IAM / auth** | No authentication or authorization checks |
-| **Analytical queries (Spanner Graph ML)** | Not in scope for MVP |
+| **Spanner Graph / GQL** | Not in scope |
+| **Change streams** | Planned for a future release |
+| **Stale reads** | Planned for a future release |
+| **THEN RETURN** | Planned for a future release |
 
 ## Known Divergences
 
@@ -29,8 +32,15 @@ These features are deliberately not implemented:
 | **Session tokens** | Opaque, production format | Simplified GUID-based | Should not affect SDK behavior |
 | **Error messages** | Structured google.rpc details | Simplified text messages | Status codes match |
 | **Query optimization** | Cost-based optimizer | No optimization (brute force) | Results should be equivalent |
-| **Continuation tokens** | Opaque binary | Not yet implemented | |
 | **Request charges** | Reflects actual work | Not tracked | |
+| **Partitioning** | Real partition splits | Single partition returned (stub) | PartitionQuery/PartitionRead return one partition |
+| **EXTRACT default timezone** | `America/Los_Angeles` | `America/Los_Angeles` | Matches real Spanner's default |
+
+## Go Emulator Divergences
+
+Some features work correctly in the in-memory emulator but **not** in the official Go-based Docker emulator. Tests for these are marked with `[Trait(TestTraits.Target, TestTraits.GoEmulatorUnsupported)]`.
+
+Examples include: `LEFT`, `RIGHT`, `INITCAP`, `ASCII`, `CHR`, `UNICODE`, `TRANSLATE`, `INSTR`, `SOUNDEX`, `RAND`, `RANGE_BUCKET`, `TO_JSON_STRING`, window functions, and some edge cases around literal NULL handling in operators.
 
 ## Limits
 
