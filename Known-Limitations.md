@@ -37,6 +37,7 @@ These features are deliberately not implemented:
 | **EXTRACT default timezone** | `America/Los_Angeles` | `America/Los_Angeles` | Matches real Spanner's default |
 | **Full-text search** | BM25 scoring, NLP tokenization, inverted indexes | Approximate: case-insensitive word matching, simple TF scoring | See [Feature Comparison](Feature-Comparison) for per-function details |
 | **SEARCH indexes** | CREATE SEARCH INDEX builds inverted index | DDL accepted as no-op | Search functions work via in-memory token matching |
+| **APPROX_* distance functions** | ANN with vector indexes | Exact brute-force computation; `options` named arg accepted but ignored | Results are exact rather than approximate |
 
 ## Go Emulator Divergences
 

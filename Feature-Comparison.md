@@ -474,9 +474,9 @@ Legend:
 | **COSINE_DISTANCE** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **EUCLIDEAN_DISTANCE** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **DOT_PRODUCT** | ✅ | ❌ | ✅ | Go emulator: not supported |
-| **APPROX_COSINE_DISTANCE** | ❌ | ❌ | ✅ | Neither emulator |
-| **APPROX_EUCLIDEAN_DISTANCE** | ❌ | ❌ | ✅ | Neither emulator |
-| **APPROX_DOT_PRODUCT** | ❌ | ❌ | ✅ | Neither emulator |
+| **APPROX_COSINE_DISTANCE** | ✅¹ | ❌ | ✅ | Go emulator: not supported. ¹Computes exact (brute-force) result; `options` arg accepted but ignored |
+| **APPROX_EUCLIDEAN_DISTANCE** | ✅¹ | ❌ | ✅ | Go emulator: not supported. ¹Computes exact (brute-force) result; `options` arg accepted but ignored |
+| **APPROX_DOT_PRODUCT** | ✅¹ | ❌ | ✅ | Go emulator: not supported. ¹Computes exact (brute-force) result; `options` arg accepted but ignored |
 
 ### SQL — Conversion & Encoding Functions
 
@@ -619,7 +619,7 @@ Legend:
 | **QUALIFY clause** | ✅ | ❌ |
 | **Hash functions** | 5 of 5 | 0 of 5 |
 | **NET functions** | 10 of 10 | 0 of 10 |
-| **Vector functions** | 3 of 6 | 0 of 6 |
+| **Vector functions** | 6 of 6 | 0 of 6 |
 | **Full-text search** | 15 of 15 (approximate) | ~10 of 15 (partial) |
 | **INFORMATION_SCHEMA tables** | 16 of 18+ | 12 of 18+ |
 | **Admin API (Database + Instance)** | ❌ | ✅ |
