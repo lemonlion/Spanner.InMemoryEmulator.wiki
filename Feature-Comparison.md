@@ -1,6 +1,6 @@
 # Feature Comparison
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.11+
+> **Applies to**: Spanner.InMemoryEmulator v1.0.18+
 
 ## In-Memory Emulator vs Docker Emulator vs Cloud Spanner
 
@@ -107,11 +107,11 @@ Legend:
 | **FOREIGN KEY constraints** | ✅ | ✅ | ✅ | |
 | ↳ Referential actions (ON DELETE) | ✅ | ✅ | ✅ | |
 | **Sequences (CREATE/DROP)** | ✅ | ✅ | ✅ | |
-| **CREATE CHANGE STREAM** | ❌ | ❌ | ✅ | Neither emulator supports change stream DDL |
+| **CREATE CHANGE STREAM** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **CREATE SEARCH INDEX** | ⚠️ | ⚠️ | ✅ | In-Memory: DDL accepted (no-op); Go: accepts OPTIONS but no action |
 | **Named schemas (CREATE SCHEMA)** | ❌ | ❌ | ✅ | Neither emulator |
 | **CREATE MODEL (Spanner AI)** | ❌ | ❌ | ✅ | Neither emulator |
-| **Spanner Graph (CREATE PROPERTY GRAPH)** | ❌ | ❌ | ✅ | Neither emulator |
+| **Spanner Graph (CREATE PROPERTY GRAPH)** | ⚠️ | ❌ | ✅ | In-Memory: DDL accepted (no-op, no graph query semantics) |
 
 ### DML
 
@@ -547,9 +547,9 @@ Legend:
 
 | Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
-| **ZSTD_COMPRESS** | ❌ | ❌ | ✅ | Neither emulator |
-| **ZSTD_DECOMPRESS_TO_BYTES** | ❌ | ❌ | ✅ | Neither emulator |
-| **ZSTD_DECOMPRESS_TO_STRING** | ❌ | ❌ | ✅ | Neither emulator |
+| **ZSTD_COMPRESS** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **ZSTD_DECOMPRESS_TO_BYTES** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **ZSTD_DECOMPRESS_TO_STRING** | ✅ | ❌ | ✅ | Go emulator: not supported |
 
 ### SQL — Graph Functions
 
@@ -580,17 +580,20 @@ Legend:
 | **KEY_COLUMN_USAGE** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **DATABASE_OPTIONS** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **CONSTRAINT_TABLE_USAGE** | ✅ | ❌ | ✅ | Go emulator: not supported |
-| **CHANGE_STREAMS** | ❌ | ❌ | ✅ | Neither emulator |
+| **CHANGE_STREAMS** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **CHANGE_STREAM_TABLES** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **CHANGE_STREAM_COLUMNS** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **CHANGE_STREAM_OPTIONS** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **SPANNER_SYS (runtime stats)** | ❌ | ❌ | ✅ | Neither emulator |
 
 ### Advanced Features
 
 | Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
-| **Change streams** | ❌ | ⚠️ | ✅ | Go: limited read support only; DDL not supported |
+| **Change streams** | ⚠️ | ⚠️ | ✅ | In-Memory: DDL + INFORMATION_SCHEMA (no data recording/TVF); Go: limited read support only |
 | **Stale reads** | ✅ | ✅ | ✅ | In-Memory: params accepted, returns current data (no MVCC) |
 | **Point-in-time recovery (PITR)** | ❌ | ❌ | ✅ | Neither emulator |
-| **Spanner Graph** | ❌ | ❌ | ✅ | Neither emulator |
+| **Spanner Graph** | ⚠️ | ❌ | ✅ | In-Memory: DDL accepted (no-op, no graph query semantics) |
 | **Full-text search indexes** | ⚠️ | ⚠️ | ✅ | In-Memory: DDL accepted (no-op), HIDDEN columns, named args; Go: partial support |
 | **Row deletion policies** | ⚠️ | ✅ | ✅ | In-Memory: DDL accepted, not enforced |
 | **PostgreSQL dialect** | ❌ | ✅ | ✅ | In-Memory: GoogleSQL only |
@@ -613,7 +616,7 @@ Legend:
 
 | | In-Memory Emulator | Go (Docker) Emulator |
 |---|:---:|:---:|
-| **Functions supported (of ~185 applicable)** | ~177 | ~95 |
+| **Functions supported (of ~185 applicable)** | ~180 | ~95 |
 | **Window functions** | 13 of 13 | 0 of 13 |
 | **THEN RETURN** | ✅ | ❌ |
 | **QUALIFY clause** | ✅ | ❌ |
@@ -621,10 +624,10 @@ Legend:
 | **NET functions** | 10 of 10 | 0 of 10 |
 | **Vector functions** | 6 of 6 | 0 of 6 |
 | **Full-text search** | 15 of 15 (approximate) | ~10 of 15 (partial) |
-| **INFORMATION_SCHEMA tables** | 16 of 18+ | 12 of 18+ |
+| **INFORMATION_SCHEMA tables** | 20 of 22+ | 12 of 22+ |
 | **Admin API (Database + Instance)** | ✅ | ✅ |
 | **Stale reads** | ✅ | ✅ |
-| **Change streams** | ❌ | ⚠️ |
+| **Change streams** | ⚠️ | ⚠️ |
 | **PostgreSQL dialect** | ❌ | ✅ |
 | **INTERVAL type** | ✅ | ✅ |
 | **Row deletion policies** | ⚠️ | ✅ |
@@ -644,12 +647,12 @@ Legend:
 - Fast feedback loops (~1ms startup)
 - Deterministic, reproducible test runs
 - No external dependencies
-- When you need query-level testing (175+ SQL functions)
+- When you need query-level testing (180+ SQL functions)
 
 ### Docker (Go) Emulator
 
 - Parity verification (ensure in-memory matches real behavior)
-- Testing features not yet in the in-memory emulator (change streams)
+- Testing features not yet in the in-memory emulator (change stream data recording/TVF)
 - Testing PostgreSQL dialect compatibility
 - End-to-end testing with multiple services
 

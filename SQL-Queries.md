@@ -4,7 +4,7 @@
 
 ## Overview
 
-The emulator includes a comprehensive GoogleSQL parser and query executor built with [Superpower](https://github.com/datalust/superpower) parser combinators. It supports 160+ built-in functions and all major query constructs.
+The emulator includes a comprehensive GoogleSQL parser and query executor built with [Superpower](https://github.com/datalust/superpower) parser combinators. It supports 180+ built-in functions and all major query constructs.
 
 ## Supported Syntax
 
