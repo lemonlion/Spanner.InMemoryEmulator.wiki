@@ -1,6 +1,6 @@
 # Feature Comparison
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.18+
+> **Applies to**: Spanner.InMemoryEmulator v1.0.19+
 
 ## In-Memory Emulator vs Docker Emulator vs Cloud Spanner
 
@@ -47,10 +47,10 @@ Legend:
 | **BeginTransaction** | ✅ | ✅ | ✅ | |
 | **Commit** | ✅ | ✅ | ✅ | |
 | **Rollback** | ✅ | ✅ | ✅ | |
-| **PartitionQuery** | ⚠️ | ✅ | ✅ | In-Memory: stub — returns single partition |
-| **PartitionRead** | ⚠️ | ✅ | ✅ | In-Memory: stub — returns single partition |
+| **PartitionQuery** | ✅ | ✅ | ✅ | In-Memory: stub — returns single partition (echoes transaction) |
+| **PartitionRead** | ✅ | ✅ | ✅ | In-Memory: stub — returns single partition (echoes transaction) |
 | **BatchWrite** | ✅ | ✅ | ✅ | |
-| **Query mode PLAN/PROFILE** | ❌ | ⚠️ | ✅ | Go: returns empty plan; In-Memory: not supported |
+| **Query mode PLAN/PROFILE** | ✅ | ⚠️ | ✅ | Go: returns empty plan; In-Memory: returns empty plan + stats |
 
 ### Admin API (Database)
 
@@ -87,7 +87,7 @@ Legend:
 | ↳ Table interleaving (INTERLEAVE IN PARENT) | ✅ | ✅ | ✅ | |
 | ↳ ON DELETE CASCADE/NO ACTION | ✅ | ✅ | ✅ | |
 | ↳ IF NOT EXISTS | ✅ | ✅ | ✅ | |
-| ↳ Row deletion policies | ⚠️ | ✅ | ✅ | In-Memory: DDL accepted, not enforced at runtime |
+| ↳ Row deletion policies | ✅ | ✅ | ✅ | |
 | **ALTER TABLE** | ✅ | ✅ | ✅ | |
 | ↳ ADD COLUMN | ✅ | ✅ | ✅ | |
 | ↳ DROP COLUMN | ✅ | ✅ | ✅ | |
@@ -169,8 +169,8 @@ Legend:
 | **JSON** | ✅ | ✅ | ✅ | |
 | **ARRAY\<T>** | ✅ | ✅ | ✅ | |
 | **STRUCT** | ✅ | ✅ | ✅ | |
-| **PROTO** | ⚠️ | ❌ | ✅ | In-Memory: TypeConverter stub only (no DDL, no proto descriptors) |
-| **ENUM** (proto-based) | ⚠️ | ❌ | ✅ | In-Memory: TypeConverter stub only (no DDL, no proto descriptors) |
+| **PROTO** | ✅ | ❌ | ✅ | In-Memory: DDL, column types with FQN, base64 encoding (no proto descriptors) |
+| **ENUM** (proto-based) | ✅ | ❌ | ✅ | In-Memory: DDL, column types with FQN, string encoding (no proto descriptors) |
 | **INTERVAL** | ✅ | ✅ | ✅ | |
 | **TOKENLIST** | ⚠️ | ✅ | ✅ | In-Memory: approximate (case-insensitive word tokenization) |
 | **UUID** | ✅ | ❌ | ✅ | Go emulator: not supported |
