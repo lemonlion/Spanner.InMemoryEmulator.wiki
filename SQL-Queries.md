@@ -1,6 +1,6 @@
 # SQL Queries
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.8+
+> **Applies to**: Spanner.InMemoryEmulator v1.0.10+
 
 ## Overview
 
@@ -105,7 +105,7 @@ SELECT
 FROM Players
 ```
 
-Supported window functions: `ROW_NUMBER`, `RANK`, `DENSE_RANK`, `LAG`, `LEAD`, `FIRST_VALUE`, `LAST_VALUE`, and all aggregate functions (`SUM`, `AVG`, `COUNT`, `MIN`, `MAX`) with `OVER` clauses.
+Supported window functions: `ROW_NUMBER`, `RANK`, `DENSE_RANK`, `LAG`, `LEAD`, `FIRST_VALUE`, `LAST_VALUE`, `IS_FIRST`, and all aggregate functions (`SUM`, `AVG`, `COUNT`, `MIN`, `MAX`) with `OVER` clauses.
 
 ### QUALIFY
 
@@ -159,13 +159,13 @@ See the [Features](Features) page for the complete list of supported functions a
 - **Date/Time**: 25+ functions (EXTRACT, TIMESTAMP_ADD, FORMAT_TIMESTAMP, etc.)
 - **Aggregate**: 20+ functions (COUNT, SUM, AVG, ARRAY_AGG, STDDEV, VARIANCE, etc.)
 - **Array**: 8+ functions (ARRAY_LENGTH, ARRAY_CONCAT, GENERATE_ARRAY, ARRAY_IS_DISTINCT, etc.)
-- **JSON**: 15+ functions (JSON_VALUE, JSON_QUERY, TO_JSON_STRING, BOOL, INT64, FLOAT64, STRING, LAX_*, JSON_ARRAY, JSON_OBJECT, JSON_STRIP_NULLS, etc.)
+- **JSON**: 25+ functions (JSON_VALUE, JSON_QUERY, TO_JSON_STRING, BOOL, INT64, FLOAT64, STRING, LAX_*, JSON_ARRAY, JSON_OBJECT, JSON_STRIP_NULLS, JSON_VALUE_ARRAY, JSON_ARRAY_APPEND, JSON_ARRAY_INSERT, JSON_CONTAINS, JSON_REMOVE, SAFE_TO_JSON, FLOAT64_ARRAY, INT64_ARRAY, BOOL_ARRAY, STRING_ARRAY, etc.)
 - **Conversion**: CAST, SAFE_CAST, TO_BASE64, FROM_BASE64, TO_BASE32, FROM_BASE32
 - **Conditional**: COALESCE, IFNULL, NULLIF, IF, CASE, GENERATE_UUID
 - **SAFE. prefix**: Wraps any function to return NULL on error instead of failing
 - **Sequence**: GET_NEXT_SEQUENCE_VALUE, GET_INTERNAL_SEQUENCE_STATE
-- **Window**: ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, FIRST_VALUE, LAST_VALUE
-- **NET**: NET.HOST, NET.PUBLIC_SUFFIX, NET.REG_DOMAIN, NET.IP_FROM_STRING, NET.IP_TO_STRING, NET.SAFE_IP_FROM_STRING
+- **Window**: ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, FIRST_VALUE, LAST_VALUE, IS_FIRST
+- **NET**: NET.HOST, NET.PUBLIC_SUFFIX, NET.REG_DOMAIN, NET.IP_FROM_STRING, NET.IP_TO_STRING, NET.SAFE_IP_FROM_STRING, NET.IP_NET_MASK, NET.IP_TRUNC, NET.IPV4_FROM_INT64, NET.IPV4_TO_INT64
 - **Vector**: COSINE_DISTANCE, EUCLIDEAN_DISTANCE, DOT_PRODUCT
 
 ## Known Limitations

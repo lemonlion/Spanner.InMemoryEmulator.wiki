@@ -1,6 +1,6 @@
 # Feature Matrix
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.8+
+> **Applies to**: Spanner.InMemoryEmulator v1.0.10+
 
 ## Overview
 
@@ -265,6 +265,7 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | REVERSE | ✅ |
 | STRPOS, INSTR | ✅ |
 | SPLIT | ✅ |
+| SPLIT_SUBSTR | ✅ |
 | LPAD, RPAD | ✅ |
 | REPEAT | ✅ |
 | FORMAT | ✅ |
@@ -292,6 +293,7 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | IS_NAN, IS_INF | ✅ |
 | RAND | ✅ |
 | RANGE_BUCKET | ✅ |
+| BIT_REVERSE | ✅ |
 
 ### Date/Time Functions (25+)
 
@@ -304,6 +306,8 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | TIMESTAMP_DIFF, DATE_DIFF | ✅ |
 | TIMESTAMP_TRUNC, DATE_TRUNC | ✅ |
 | DATE_ADD, DATE_SUB | ✅ |
+| ADDDATE (alias for DATE_ADD) | ✅ |
+| SUBDATE (alias for DATE_SUB) | ✅ |
 | FORMAT_TIMESTAMP, FORMAT_DATE | ✅ |
 | PARSE_TIMESTAMP, PARSE_DATE | ✅ |
 | UNIX_SECONDS, UNIX_MILLIS, UNIX_MICROS | ✅ |
@@ -356,6 +360,16 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | JSON_ARRAY | ✅ |
 | JSON_OBJECT | ✅ |
 | JSON_STRIP_NULLS | ✅ |
+| JSON_VALUE_ARRAY | ✅ |
+| JSON_ARRAY_APPEND | ✅ |
+| JSON_ARRAY_INSERT | ✅ |
+| JSON_CONTAINS | ✅ |
+| JSON_REMOVE | ✅ |
+| SAFE_TO_JSON | ✅ |
+| FLOAT64_ARRAY, FLOAT32_ARRAY | ✅ |
+| INT64_ARRAY | ✅ |
+| BOOL_ARRAY | ✅ |
+| STRING_ARRAY | ✅ |
 
 ### Conversion & Conditional Functions
 
@@ -390,6 +404,7 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | FIRST_VALUE() OVER | ✅ |
 | LAST_VALUE() OVER | ✅ |
 | SUM/AVG/COUNT/MIN/MAX OVER | ✅ |
+| IS_FIRST(k) OVER | ✅ |
 
 ## Type System
 
@@ -419,6 +434,10 @@ This page tracks the implementation status of Spanner features in the in-memory 
 | NET.IP_FROM_STRING | ✅ |
 | NET.IP_TO_STRING | ✅ |
 | NET.SAFE_IP_FROM_STRING | ✅ |
+| NET.IP_NET_MASK | ✅ |
+| NET.IP_TRUNC | ✅ |
+| NET.IPV4_FROM_INT64 | ✅ |
+| NET.IPV4_TO_INT64 | ✅ |
 
 ### Vector Functions
 

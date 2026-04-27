@@ -16,7 +16,7 @@
 | **Request logging** | Built-in (RequestLog + SqlLog) | Not available | Cloud Logging |
 | **DDL support** | Comprehensive (tables, indexes, views, sequences, constraints) | Comprehensive | Full |
 | **DML support** | Comprehensive (INSERT, UPDATE, DELETE, Batch DML) | Comprehensive | Full |
-| **Query support** | Comprehensive (100+ functions, JOINs, CTEs, window functions, subqueries, set ops) | Comprehensive | Full |
+| **Query support** | Comprehensive (160+ functions, JOINs, CTEs, window functions, subqueries, set ops) | Comprehensive | Full |
 | **Transactions** | Read-write, read-only, partitioned DML | Read-write, read-only | All modes |
 | **Consistency** | Always serializable | Emulated | TrueTime-based |
 | **Multiple databases** | Supported | Supported | Supported |
@@ -42,7 +42,7 @@
 | **GROUP BY / HAVING** | ✅ 15+ aggregate functions | ✅ | |
 | **CTEs (WITH)** | ✅ | ✅ | |
 | **Set operations** | ✅ UNION/INTERSECT/EXCEPT (ALL/DISTINCT) | ✅ | |
-| **Window functions** | ✅ 8 functions | ⚠️ Gaps | Some functions missing in Go emulator |
+| **Window functions** | ✅ 9 functions (incl. IS_FIRST) | ⚠️ Gaps | Some functions missing in Go emulator |
 | **UNNEST** | ✅ | ✅ | |
 | **Subqueries** | ✅ Scalar, EXISTS, IN, ARRAY, correlated | ✅ | |
 | **STRUCT** | ✅ | ✅ | |
