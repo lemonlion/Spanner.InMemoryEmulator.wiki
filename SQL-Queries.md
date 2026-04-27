@@ -154,7 +154,7 @@ cmd.Parameters.Add("name", SpannerDbType.String, "Alice");
 
 See the [Features](Features) page for the complete list of supported functions across all categories:
 
-- **String**: 30+ functions (LENGTH, SUBSTR, CONCAT, REGEXP_CONTAINS, FORMAT, etc.)
+- **String**: 30+ functions (LENGTH, SUBSTR, CONCAT, REGEXP_CONTAINS, FORMAT, CONTAINS_SUBSTR, etc.)
 - **Math**: 30+ functions (ABS, ROUND, SQRT, POW, SAFE_DIVIDE, SIN, COS, TAN, etc.)
 - **Date/Time**: 25+ functions (EXTRACT, TIMESTAMP_ADD, FORMAT_TIMESTAMP, etc.)
 - **Aggregate**: 20+ functions (COUNT, SUM, AVG, ARRAY_AGG, STDDEV, VARIANCE, etc.)

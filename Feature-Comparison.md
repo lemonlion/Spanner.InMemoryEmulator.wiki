@@ -56,12 +56,12 @@ Legend:
 
 | Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
-| **CreateDatabase** | ❌ | ✅ | ✅ | In-Memory: implicit single database |
-| **UpdateDatabaseDdl** | ❌ | ✅ | ✅ | In-Memory: DDL via inline SQL instead |
-| **GetDatabase** | ❌ | ✅ | ✅ | |
-| **ListDatabases** | ❌ | ✅ | ✅ | |
-| **DropDatabase** | ❌ | ✅ | ✅ | |
-| **GetDatabaseDdl** | ❌ | ✅ | ✅ | |
+| **CreateDatabase** | ✅ | ✅ | ✅ | |
+| **UpdateDatabaseDdl** | ✅ | ✅ | ✅ | |
+| **GetDatabase** | ✅ | ✅ | ✅ | |
+| **ListDatabases** | ✅ | ✅ | ✅ | |
+| **DropDatabase** | ✅ | ✅ | ✅ | |
+| **GetDatabaseDdl** | ✅ | ✅ | ✅ | |
 | **Backup / Restore** | ❌ | ❌ | ✅ | Neither emulator supports backups |
 | **IAM (Get/Set/Test)** | ❌ | ❌ | ✅ | Neither emulator supports IAM |
 
@@ -69,11 +69,11 @@ Legend:
 
 | Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
-| **CreateInstance** | ❌ | ✅ | ✅ | In-Memory: implicit single instance |
-| **GetInstance** | ❌ | ✅ | ✅ | |
-| **ListInstances** | ❌ | ✅ | ✅ | Go: no label filtering |
-| **UpdateInstance** | ❌ | ✅ | ✅ | |
-| **DeleteInstance** | ❌ | ✅ | ✅ | |
+| **CreateInstance** | ✅ | ✅ | ✅ | |
+| **GetInstance** | ✅ | ✅ | ✅ | |
+| **ListInstances** | ✅ | ✅ | ✅ | Go: no label filtering |
+| **UpdateInstance** | ✅ | ✅ | ✅ | |
+| **DeleteInstance** | ✅ | ✅ | ✅ | |
 
 ### DDL — Schema
 
@@ -251,7 +251,7 @@ Legend:
 | **INSTR** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **TRANSLATE** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **REGEXP_INSTR** | ✅ | ❌ | ✅ | Go emulator: not supported |
-| **CONTAINS_SUBSTR** | ❌ | ✅ | ✅ | In-Memory: not implemented |
+| **CONTAINS_SUBSTR** | ✅ | ✅ | ✅ | |
 
 ### SQL — Math Functions
 
