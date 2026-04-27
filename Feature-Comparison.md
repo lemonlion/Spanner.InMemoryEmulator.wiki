@@ -31,7 +31,7 @@ Legend:
 
 ### gRPC API (Spanner v1)
 
-| Feature | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
 | **CreateSession** | ✅ | ✅ | ✅ | |
 | **BatchCreateSessions** | ✅ | ✅ | ✅ | |
@@ -47,37 +47,37 @@ Legend:
 | **BeginTransaction** | ✅ | ✅ | ✅ | |
 | **Commit** | ✅ | ✅ | ✅ | |
 | **Rollback** | ✅ | ✅ | ✅ | |
-| **PartitionQuery** | ✅ | ⚠️ | ✅ | In-Memory: stub — returns single partition |
-| **PartitionRead** | ✅ | ⚠️ | ✅ | In-Memory: stub — returns single partition |
+| **PartitionQuery** | ⚠️ | ✅ | ✅ | In-Memory: stub — returns single partition |
+| **PartitionRead** | ⚠️ | ✅ | ✅ | In-Memory: stub — returns single partition |
 | **BatchWrite** | ✅ | ✅ | ✅ | |
-| **Query mode PLAN/PROFILE** | ✅ | ❌ | ⚠️ | Go: returns empty plan; In-Memory: not supported |
+| **Query mode PLAN/PROFILE** | ❌ | ⚠️ | ✅ | Go: returns empty plan; In-Memory: not supported |
 
 ### Admin API (Database)
 
-| Feature | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
-| **CreateDatabase** | ✅ | ❌ | ✅ | In-Memory: implicit single database |
-| **UpdateDatabaseDdl** | ✅ | ❌ | ✅ | In-Memory: DDL via inline SQL instead |
-| **GetDatabase** | ✅ | ❌ | ✅ | |
-| **ListDatabases** | ✅ | ❌ | ✅ | |
-| **DropDatabase** | ✅ | ❌ | ✅ | |
-| **GetDatabaseDdl** | ✅ | ❌ | ✅ | |
-| **Backup / Restore** | ✅ | ❌ | ❌ | Neither emulator supports backups |
-| **IAM (Get/Set/Test)** | ✅ | ❌ | ❌ | Neither emulator supports IAM |
+| **CreateDatabase** | ❌ | ✅ | ✅ | In-Memory: implicit single database |
+| **UpdateDatabaseDdl** | ❌ | ✅ | ✅ | In-Memory: DDL via inline SQL instead |
+| **GetDatabase** | ❌ | ✅ | ✅ | |
+| **ListDatabases** | ❌ | ✅ | ✅ | |
+| **DropDatabase** | ❌ | ✅ | ✅ | |
+| **GetDatabaseDdl** | ❌ | ✅ | ✅ | |
+| **Backup / Restore** | ❌ | ❌ | ✅ | Neither emulator supports backups |
+| **IAM (Get/Set/Test)** | ❌ | ❌ | ✅ | Neither emulator supports IAM |
 
 ### Admin API (Instance)
 
-| Feature | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
-| **CreateInstance** | ✅ | ❌ | ✅ | In-Memory: implicit single instance |
-| **GetInstance** | ✅ | ❌ | ✅ | |
-| **ListInstances** | ✅ | ❌ | ✅ | Go: no label filtering |
-| **UpdateInstance** | ✅ | ❌ | ✅ | |
-| **DeleteInstance** | ✅ | ❌ | ✅ | |
+| **CreateInstance** | ❌ | ✅ | ✅ | In-Memory: implicit single instance |
+| **GetInstance** | ❌ | ✅ | ✅ | |
+| **ListInstances** | ❌ | ✅ | ✅ | Go: no label filtering |
+| **UpdateInstance** | ❌ | ✅ | ✅ | |
+| **DeleteInstance** | ❌ | ✅ | ✅ | |
 
 ### DDL — Schema
 
-| Feature | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
 | **CREATE TABLE** | ✅ | ✅ | ✅ | |
 | ↳ NOT NULL constraints | ✅ | ✅ | ✅ | |
@@ -87,7 +87,7 @@ Legend:
 | ↳ Table interleaving (INTERLEAVE IN PARENT) | ✅ | ✅ | ✅ | |
 | ↳ ON DELETE CASCADE/NO ACTION | ✅ | ✅ | ✅ | |
 | ↳ IF NOT EXISTS | ✅ | ✅ | ✅ | |
-| ↳ Row deletion policies | ✅ | ❌ | ✅ | In-Memory: not implemented |
+| ↳ Row deletion policies | ❌ | ✅ | ✅ | In-Memory: not implemented |
 | **ALTER TABLE** | ✅ | ✅ | ✅ | |
 | ↳ ADD COLUMN | ✅ | ✅ | ✅ | |
 | ↳ DROP COLUMN | ✅ | ✅ | ✅ | |
@@ -107,15 +107,15 @@ Legend:
 | **FOREIGN KEY constraints** | ✅ | ✅ | ✅ | |
 | ↳ Referential actions (ON DELETE) | ✅ | ✅ | ✅ | |
 | **Sequences (CREATE/DROP)** | ✅ | ✅ | ✅ | |
-| **CREATE CHANGE STREAM** | ✅ | ✅ | ❌ | In-Memory: not supported |
-| **CREATE SEARCH INDEX** | ✅ | ❌ | ⚠️ | Go: accepts OPTIONS but no action; In-Memory: not supported |
-| **Named schemas (CREATE SCHEMA)** | ✅ | ❌ | ❌ | Neither emulator |
-| **CREATE MODEL (Spanner AI)** | ✅ | ❌ | ❌ | Neither emulator |
-| **Spanner Graph (CREATE PROPERTY GRAPH)** | ✅ | ❌ | ❌ | Neither emulator |
+| **CREATE CHANGE STREAM** | ✅ | ❌ | ✅ | In-Memory: not supported |
+| **CREATE SEARCH INDEX** | ❌ | ⚠️ | ✅ | Go: accepts OPTIONS but no action; In-Memory: not supported |
+| **Named schemas (CREATE SCHEMA)** | ❌ | ❌ | ✅ | Neither emulator |
+| **CREATE MODEL (Spanner AI)** | ❌ | ❌ | ✅ | Neither emulator |
+| **Spanner Graph (CREATE PROPERTY GRAPH)** | ❌ | ❌ | ✅ | Neither emulator |
 
 ### DML
 
-| Feature | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
 | **INSERT** | ✅ | ✅ | ✅ | |
 | **UPDATE** | ✅ | ✅ | ✅ | |
@@ -123,13 +123,13 @@ Legend:
 | **INSERT OR UPDATE** | ✅ | ✅ | ✅ | |
 | **INSERT OR IGNORE** | ✅ | ✅ | ✅ | |
 | **REPLACE** | ✅ | ✅ | ✅ | |
-| **THEN RETURN clause** | ✅ | ✅ | ❌ | Go emulator does not support THEN RETURN |
+| **THEN RETURN clause** | ✅ | ❌ | ✅ | Go emulator does not support THEN RETURN |
 | **Batch DML** | ✅ | ✅ | ✅ | |
 | **Partitioned DML** | ✅ | ✅ | ✅ | Go: doesn't verify partitionability |
 
 ### Mutations
 
-| Feature | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
 | **Insert** | ✅ | ✅ | ✅ | |
 | **Update** | ✅ | ✅ | ✅ | |
@@ -141,21 +141,21 @@ Legend:
 
 ### Transactions
 
-| Feature | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
 | **Read-write transactions** | ✅ | ✅ | ✅ | Go: exclusive lock (one at a time) |
 | **Read-only transactions** | ✅ | ✅ | ✅ | |
 | **Single-use transactions** | ✅ | ✅ | ✅ | |
 | **Partitioned DML transactions** | ✅ | ✅ | ✅ | |
 | **Transaction rollback + undo** | ✅ | ✅ | ✅ | |
-| **Stale reads (exact staleness)** | ✅ | ❌ | ✅ | In-Memory: accepts params but always returns current data |
-| **Stale reads (max staleness)** | ✅ | ❌ | ✅ | In-Memory: accepts params but always returns current data |
-| **Stale reads (min read timestamp)** | ✅ | ❌ | ✅ | In-Memory: accepts params but always returns current data |
-| **MVCC / snapshot isolation** | ✅ | ❌ | ❌ | Neither emulator implements true MVCC |
+| **Stale reads (exact staleness)** | ❌ | ✅ | ✅ | In-Memory: accepts params but always returns current data |
+| **Stale reads (max staleness)** | ❌ | ✅ | ✅ | In-Memory: accepts params but always returns current data |
+| **Stale reads (min read timestamp)** | ❌ | ✅ | ✅ | In-Memory: accepts params but always returns current data |
+| **MVCC / snapshot isolation** | ❌ | ❌ | ✅ | Neither emulator implements true MVCC |
 
 ### Type System
 
-| Type | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Type | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |------|:---:|:---:|:---:|----------------|
 | **BOOL** | ✅ | ✅ | ✅ | |
 | **INT64** | ✅ | ✅ | ✅ | |
@@ -169,15 +169,15 @@ Legend:
 | **JSON** | ✅ | ✅ | ✅ | |
 | **ARRAY\<T>** | ✅ | ✅ | ✅ | |
 | **STRUCT** | ✅ | ✅ | ✅ | |
-| **PROTO** | ✅ | ❌ | ❌ | Neither emulator |
-| **ENUM** (proto-based) | ✅ | ❌ | ❌ | Neither emulator |
-| **INTERVAL** | ✅ | ❌ | ✅ | In-Memory: not supported |
-| **TOKENLIST** | ✅ | ❌ | ✅ | In-Memory: no full-text search index support |
-| **UUID** | ✅ | ❌ | ❌ | Neither emulator (GENERATE_UUID returns STRING) |
+| **PROTO** | ❌ | ❌ | ✅ | Neither emulator |
+| **ENUM** (proto-based) | ❌ | ❌ | ✅ | Neither emulator |
+| **INTERVAL** | ❌ | ✅ | ✅ | In-Memory: not supported |
+| **TOKENLIST** | ❌ | ✅ | ✅ | In-Memory: no full-text search index support |
+| **UUID** | ❌ | ❌ | ✅ | Neither emulator (GENERATE_UUID returns STRING) |
 
 ### SQL — Query Clauses
 
-| Clause | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Clause | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |--------|:---:|:---:|:---:|----------------|
 | **SELECT / DISTINCT** | ✅ | ✅ | ✅ | |
 | **FROM** | ✅ | ✅ | ✅ | |
@@ -191,15 +191,15 @@ Legend:
 | **UNNEST** | ✅ | ✅ | ✅ | |
 | **Subqueries (scalar, EXISTS, IN, ARRAY)** | ✅ | ✅ | ✅ | |
 | **Correlated subqueries** | ✅ | ✅ | ✅ | |
-| **QUALIFY** | ✅ | ✅ | ❌ | Go emulator does not support QUALIFY |
-| **TABLESAMPLE** | ✅ | ❌ | ✅ | In-Memory: not supported |
-| **Query hints (@{...})** | ✅ | ⚠️ | ✅ | In-Memory: parsed and ignored (no optimizer) |
+| **QUALIFY** | ✅ | ❌ | ✅ | Go emulator does not support QUALIFY |
+| **TABLESAMPLE** | ❌ | ✅ | ✅ | In-Memory: not supported |
+| **Query hints (@{...})** | ⚠️ | ✅ | ✅ | In-Memory: parsed and ignored (no optimizer) |
 | **Parameterized queries** | ✅ | ✅ | ✅ | |
 | **STRUCT constructors** | ✅ | ✅ | ✅ | |
 
 ### SQL — String Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
 | **BYTE_LENGTH** | ✅ | ✅ | ✅ | |
 | **CHAR_LENGTH / CHARACTER_LENGTH** | ✅ | ✅ | ✅ | |
@@ -208,8 +208,8 @@ Legend:
 | **CONCAT** | ✅ | ✅ | ✅ | |
 | **ENDS_WITH** | ✅ | ✅ | ✅ | |
 | **FORMAT** | ✅ | ✅ | ✅ | |
-| **FROM_BASE32** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **FROM_BASE64** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **FROM_BASE32** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **FROM_BASE64** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **FROM_HEX** | ✅ | ✅ | ✅ | |
 | **LCASE** | ✅ | ✅ | ✅ | Alias for LOWER |
 | **LENGTH** | ✅ | ✅ | ✅ | |
@@ -229,47 +229,47 @@ Legend:
 | **RPAD** | ✅ | ✅ | ✅ | |
 | **RTRIM** | ✅ | ✅ | ✅ | |
 | **SAFE_CONVERT_BYTES_TO_STRING** | ✅ | ✅ | ✅ | |
-| **SOUNDEX** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **SOUNDEX** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **SPLIT** | ✅ | ✅ | ✅ | |
-| **SPLIT_SUBSTR** | ✅ | ✅ | ❌ | Go emulator: "Unsupported built-in function" |
+| **SPLIT_SUBSTR** | ✅ | ❌ | ✅ | Go emulator: "Unsupported built-in function" |
 | **STARTS_WITH** | ✅ | ✅ | ✅ | |
 | **STRPOS** | ✅ | ✅ | ✅ | |
 | **SUBSTR / SUBSTRING** | ✅ | ✅ | ✅ | |
-| **TO_BASE32** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **TO_BASE64** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **TO_BASE32** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **TO_BASE64** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **TO_CODE_POINTS** | ✅ | ✅ | ✅ | |
 | **TO_HEX** | ✅ | ✅ | ✅ | |
 | **TRIM** | ✅ | ✅ | ✅ | |
 | **UCASE** | ✅ | ✅ | ✅ | Alias for UPPER |
 | **UPPER** | ✅ | ✅ | ✅ | |
-| **LEFT** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **RIGHT** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **ASCII** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **CHR** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **UNICODE** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **INITCAP** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **INSTR** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **TRANSLATE** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **REGEXP_INSTR** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **CONTAINS_SUBSTR** | ✅ | ❌ | ✅ | In-Memory: not implemented |
+| **LEFT** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **RIGHT** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **ASCII** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **CHR** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **UNICODE** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **INITCAP** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **INSTR** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **TRANSLATE** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **REGEXP_INSTR** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **CONTAINS_SUBSTR** | ❌ | ✅ | ✅ | In-Memory: not implemented |
 
 ### SQL — Math Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
 | **ABS** | ✅ | ✅ | ✅ | |
-| **ACOS** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **ACOSH** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **ASIN** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **ASINH** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **ATAN** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **ATAN2** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **ATANH** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **ACOS** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **ACOSH** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **ASIN** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **ASINH** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **ATAN** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **ATAN2** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **ATANH** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **BIT_COUNT** | ✅ | ✅ | ✅ | |
-| **BIT_REVERSE** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **BIT_REVERSE** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **CEIL / CEILING** | ✅ | ✅ | ✅ | |
-| **COS** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **COSH** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **COS** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **COSH** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **DIV** | ✅ | ✅ | ✅ | |
 | **EXP** | ✅ | ✅ | ✅ | |
 | **FLOOR** | ✅ | ✅ | ✅ | |
@@ -284,24 +284,24 @@ Legend:
 | **MOD** | ✅ | ✅ | ✅ | |
 | **POW / POWER** | ✅ | ✅ | ✅ | |
 | **ROUND** | ✅ | ✅ | ✅ | |
-| **SAFE_ADD** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **SAFE_DIVIDE** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **SAFE_MULTIPLY** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **SAFE_NEGATE** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **SAFE_SUBTRACT** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **SAFE_ADD** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **SAFE_DIVIDE** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **SAFE_MULTIPLY** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **SAFE_NEGATE** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **SAFE_SUBTRACT** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **SIGN** | ✅ | ✅ | ✅ | |
-| **SIN** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **SINH** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **SIN** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **SINH** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **SQRT** | ✅ | ✅ | ✅ | |
-| **TAN** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **TANH** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **TAN** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **TANH** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **TRUNC** | ✅ | ✅ | ✅ | |
 | **RAND** | ✅ | ✅ | ✅ | |
-| **RANGE_BUCKET** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **RANGE_BUCKET** | ✅ | ❌ | ✅ | Go emulator: not supported |
 
 ### SQL — Date/Time Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
 | **CURRENT_DATE** | ✅ | ✅ | ✅ | |
 | **CURRENT_TIMESTAMP** | ✅ | ✅ | ✅ | |
@@ -331,17 +331,17 @@ Legend:
 | **GENERATE_DATE_ARRAY** | ✅ | ✅ | ✅ | |
 | **GENERATE_TIMESTAMP_ARRAY** | ✅ | ✅ | ✅ | |
 | **PENDING_COMMIT_TIMESTAMP** | ✅ | ✅ | ✅ | |
-| **ADDDATE** | ✅ | ✅ | ❌ | Go emulator: "Function not found" |
-| **SUBDATE** | ✅ | ✅ | ❌ | Go emulator: "Function not found" |
-| **MAKE_INTERVAL** | ✅ | ❌ | ✅ | In-Memory: no INTERVAL type support |
-| **JUSTIFY_DAYS** | ✅ | ❌ | ✅ | In-Memory: no INTERVAL type support |
-| **JUSTIFY_HOURS** | ✅ | ❌ | ✅ | In-Memory: no INTERVAL type support |
-| **JUSTIFY_INTERVAL** | ✅ | ❌ | ✅ | In-Memory: no INTERVAL type support |
+| **ADDDATE** | ✅ | ❌ | ✅ | Go emulator: "Function not found" |
+| **SUBDATE** | ✅ | ❌ | ✅ | Go emulator: "Function not found" |
+| **MAKE_INTERVAL** | ❌ | ✅ | ✅ | In-Memory: no INTERVAL type support |
+| **JUSTIFY_DAYS** | ❌ | ✅ | ✅ | In-Memory: no INTERVAL type support |
+| **JUSTIFY_HOURS** | ❌ | ✅ | ✅ | In-Memory: no INTERVAL type support |
+| **JUSTIFY_INTERVAL** | ❌ | ✅ | ✅ | In-Memory: no INTERVAL type support |
 | **STRING(Timestamp)** | ✅ | ✅ | ✅ | |
 
 ### SQL — Aggregate Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
 | **ANY_VALUE** | ✅ | ✅ | ✅ | |
 | **ARRAY_AGG** | ✅ | ✅ | ✅ | |
@@ -358,30 +358,30 @@ Legend:
 | **MIN** | ✅ | ✅ | ✅ | |
 | **STRING_AGG** | ✅ | ✅ | ✅ | |
 | **SUM** | ✅ | ✅ | ✅ | |
-| **STDDEV / STDDEV_SAMP** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **VAR_SAMP / VARIANCE** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **STDDEV / STDDEV_SAMP** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **VAR_SAMP / VARIANCE** | ✅ | ❌ | ✅ | Go emulator: not supported |
 
 ### SQL — Window / Numbering Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
-| **ROW_NUMBER** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **RANK** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **DENSE_RANK** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **LAG** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **LEAD** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **FIRST_VALUE** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **LAST_VALUE** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **NTH_VALUE** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **IS_FIRST** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **Aggregate OVER (SUM, AVG, etc.)** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **NTILE** | ✅ | ❌ | ❌ | Neither emulator |
-| **PERCENT_RANK** | ✅ | ❌ | ❌ | Neither emulator |
-| **CUME_DIST** | ✅ | ❌ | ❌ | Neither emulator |
+| **ROW_NUMBER** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **RANK** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **DENSE_RANK** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **LAG** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **LEAD** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **FIRST_VALUE** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **LAST_VALUE** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **NTH_VALUE** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **IS_FIRST** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **Aggregate OVER (SUM, AVG, etc.)** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **NTILE** | ❌ | ❌ | ✅ | Neither emulator |
+| **PERCENT_RANK** | ❌ | ❌ | ✅ | Neither emulator |
+| **CUME_DIST** | ❌ | ❌ | ✅ | Neither emulator |
 
 ### SQL — Array Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
 | **ARRAY_CONCAT** | ✅ | ✅ | ✅ | |
 | **ARRAY_FILTER** | ✅ | ✅ | ✅ | |
@@ -389,7 +389,7 @@ Legend:
 | **ARRAY_INCLUDES** | ✅ | ✅ | ✅ | |
 | **ARRAY_INCLUDES_ALL** | ✅ | ✅ | ✅ | |
 | **ARRAY_INCLUDES_ANY** | ✅ | ✅ | ✅ | |
-| **ARRAY_IS_DISTINCT** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **ARRAY_IS_DISTINCT** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **ARRAY_LAST** | ✅ | ✅ | ✅ | |
 | **ARRAY_LENGTH** | ✅ | ✅ | ✅ | |
 | **ARRAY_MAX** | ✅ | ✅ | ✅ | |
@@ -404,7 +404,7 @@ Legend:
 
 ### SQL — JSON Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
 | **JSON_VALUE** | ✅ | ✅ | ✅ | |
 | **JSON_QUERY** | ✅ | ✅ | ✅ | |
@@ -421,8 +421,8 @@ Legend:
 | **JSON_CONTAINS** | ✅ | ✅ | ✅ | |
 | **JSON_REMOVE** | ✅ | ✅ | ✅ | |
 | **TO_JSON** | ✅ | ✅ | ✅ | |
-| **TO_JSON_STRING** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **SAFE_TO_JSON** | ✅ | ✅ | ⚠️ | Go emulator: SAFE_TO_JSON(NULL) returns "null" not SQL NULL |
+| **TO_JSON_STRING** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **SAFE_TO_JSON** | ✅ | ⚠️ | ✅ | Go emulator: SAFE_TO_JSON(NULL) returns "null" not SQL NULL |
 | **PARSE_JSON** | ✅ | ✅ | ✅ | |
 | **BOOL (JSON→SQL)** | ✅ | ✅ | ✅ | |
 | **INT64 (JSON→SQL)** | ✅ | ✅ | ✅ | |
@@ -440,54 +440,54 @@ Legend:
 | **INT64_ARRAY** | ✅ | ✅ | ✅ | |
 | **FLOAT64_ARRAY** | ✅ | ✅ | ✅ | |
 | **FLOAT32_ARRAY** | ✅ | ✅ | ✅ | |
-| **STRING_ARRAY** | ✅ | ✅ | ⚠️ | Go emulator: rejects null elements in array |
+| **STRING_ARRAY** | ✅ | ⚠️ | ✅ | Go emulator: rejects null elements in array |
 
 ### SQL — Hash Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
-| **SHA1** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **SHA256** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **SHA512** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **MD5** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **FARM_FINGERPRINT** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **SHA1** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **SHA256** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **SHA512** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **MD5** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **FARM_FINGERPRINT** | ✅ | ❌ | ✅ | Go emulator: not supported |
 
 ### SQL — NET Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
-| **NET.HOST** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **NET.PUBLIC_SUFFIX** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **NET.REG_DOMAIN** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **NET.IP_FROM_STRING** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **NET.IP_TO_STRING** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **NET.SAFE_IP_FROM_STRING** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **NET.IP_NET_MASK** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **NET.IP_TRUNC** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **NET.IPV4_FROM_INT64** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **NET.IPV4_TO_INT64** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **NET.HOST** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **NET.PUBLIC_SUFFIX** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **NET.REG_DOMAIN** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **NET.IP_FROM_STRING** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **NET.IP_TO_STRING** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **NET.SAFE_IP_FROM_STRING** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **NET.IP_NET_MASK** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **NET.IP_TRUNC** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **NET.IPV4_FROM_INT64** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **NET.IPV4_TO_INT64** | ✅ | ❌ | ✅ | Go emulator: not supported |
 
 ### SQL — Vector / Distance Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
-| **COSINE_DISTANCE** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **EUCLIDEAN_DISTANCE** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **DOT_PRODUCT** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **APPROX_COSINE_DISTANCE** | ✅ | ❌ | ❌ | Neither emulator |
-| **APPROX_EUCLIDEAN_DISTANCE** | ✅ | ❌ | ❌ | Neither emulator |
-| **APPROX_DOT_PRODUCT** | ✅ | ❌ | ❌ | Neither emulator |
+| **COSINE_DISTANCE** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **EUCLIDEAN_DISTANCE** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **DOT_PRODUCT** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **APPROX_COSINE_DISTANCE** | ❌ | ❌ | ✅ | Neither emulator |
+| **APPROX_EUCLIDEAN_DISTANCE** | ❌ | ❌ | ✅ | Neither emulator |
+| **APPROX_DOT_PRODUCT** | ❌ | ❌ | ✅ | Neither emulator |
 
 ### SQL — Conversion & Encoding Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
 | **CAST** | ✅ | ✅ | ✅ | |
 | **SAFE_CAST** | ✅ | ✅ | ✅ | |
-| **TO_BASE64** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **FROM_BASE64** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **TO_BASE32** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **FROM_BASE32** | ✅ | ✅ | ❌ | Go emulator: not supported |
+| **TO_BASE64** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **FROM_BASE64** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **TO_BASE32** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **FROM_BASE32** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **TO_HEX** | ✅ | ✅ | ✅ | |
 | **FROM_HEX** | ✅ | ✅ | ✅ | |
 | **TO_CODE_POINTS** | ✅ | ✅ | ✅ | |
@@ -496,7 +496,7 @@ Legend:
 
 ### SQL — Conditional / Utility Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
 | **COALESCE** | ✅ | ✅ | ✅ | |
 | **IF** | ✅ | ✅ | ✅ | |
@@ -504,65 +504,65 @@ Legend:
 | **NULLIF** | ✅ | ✅ | ✅ | |
 | **CASE** | ✅ | ✅ | ✅ | |
 | **ERROR** | ✅ | ✅ | ✅ | |
-| **GENERATE_UUID** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **NEW_UUID** (returns UUID type) | ✅ | ❌ | ❌ | Neither emulator (no UUID type) |
+| **GENERATE_UUID** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **NEW_UUID** (returns UUID type) | ❌ | ❌ | ✅ | Neither emulator (no UUID type) |
 
 ### SQL — Sequence Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
 | **GET_NEXT_SEQUENCE_VALUE** | ✅ | ✅ | ✅ | |
 | **GET_INTERNAL_SEQUENCE_STATE** | ✅ | ✅ | ✅ | |
 
 ### SQL — Full-Text Search Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
-| **SEARCH** | ✅ | ❌ | ⚠️ | Go: partial (limited parameter handling) |
-| **SEARCH_SUBSTRING** | ✅ | ❌ | ⚠️ | Go: partial |
-| **SEARCH_NGRAMS** | ✅ | ❌ | ⚠️ | Go: partial |
-| **SCORE** | ✅ | ❌ | ⚠️ | Go: accepts `options` but ignores it |
-| **SCORE_NGRAMS** | ✅ | ❌ | ⚠️ | Go: partial |
-| **SNIPPET** | ✅ | ❌ | ❌ | Neither emulator |
-| **TOKEN** | ✅ | ❌ | ⚠️ | Go: partial |
-| **TOKENIZE_FULLTEXT** | ✅ | ❌ | ⚠️ | Go: limited content_type/token_category |
-| **TOKENIZE_SUBSTRING** | ✅ | ❌ | ⚠️ | Go: limited parameter handling |
-| **TOKENIZE_NGRAMS** | ✅ | ❌ | ⚠️ | Go: limited parameter handling |
-| **TOKENIZE_NUMBER** | ✅ | ❌ | ⚠️ | Go: partial |
-| **TOKENIZE_BOOL** | ✅ | ❌ | ⚠️ | Go: partial |
-| **TOKENIZE_JSON** | ✅ | ❌ | ❌ | Neither emulator |
-| **TOKENLIST_CONCAT** | ✅ | ❌ | ⚠️ | Go: partial |
-| **DEBUG_TOKENLIST** | ✅ | ❌ | ❌ | Neither emulator |
+| **SEARCH** | ❌ | ⚠️ | ✅ | Go: partial (limited parameter handling) |
+| **SEARCH_SUBSTRING** | ❌ | ⚠️ | ✅ | Go: partial |
+| **SEARCH_NGRAMS** | ❌ | ⚠️ | ✅ | Go: partial |
+| **SCORE** | ❌ | ⚠️ | ✅ | Go: accepts `options` but ignores it |
+| **SCORE_NGRAMS** | ❌ | ⚠️ | ✅ | Go: partial |
+| **SNIPPET** | ❌ | ❌ | ✅ | Neither emulator |
+| **TOKEN** | ❌ | ⚠️ | ✅ | Go: partial |
+| **TOKENIZE_FULLTEXT** | ❌ | ⚠️ | ✅ | Go: limited content_type/token_category |
+| **TOKENIZE_SUBSTRING** | ❌ | ⚠️ | ✅ | Go: limited parameter handling |
+| **TOKENIZE_NGRAMS** | ❌ | ⚠️ | ✅ | Go: limited parameter handling |
+| **TOKENIZE_NUMBER** | ❌ | ⚠️ | ✅ | Go: partial |
+| **TOKENIZE_BOOL** | ❌ | ⚠️ | ✅ | Go: partial |
+| **TOKENIZE_JSON** | ❌ | ❌ | ✅ | Neither emulator |
+| **TOKENLIST_CONCAT** | ❌ | ⚠️ | ✅ | Go: partial |
+| **DEBUG_TOKENLIST** | ❌ | ❌ | ✅ | Neither emulator |
 
 ### SQL — Spanner AI Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
-| **ML.PREDICT** | ✅ | ❌ | ❌ | Neither emulator |
-| **AI.CLASSIFY** | ✅ | ❌ | ❌ | Neither emulator |
-| **AI.IF** | ✅ | ❌ | ❌ | Neither emulator |
-| **AI.SCORE** | ✅ | ❌ | ❌ | Neither emulator |
+| **ML.PREDICT** | ❌ | ❌ | ✅ | Neither emulator |
+| **AI.CLASSIFY** | ❌ | ❌ | ✅ | Neither emulator |
+| **AI.IF** | ❌ | ❌ | ✅ | Neither emulator |
+| **AI.SCORE** | ❌ | ❌ | ✅ | Neither emulator |
 
 ### SQL — Compression Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
-| **ZSTD_COMPRESS** | ✅ | ❌ | ❌ | Neither emulator |
-| **ZSTD_DECOMPRESS_TO_BYTES** | ✅ | ❌ | ❌ | Neither emulator |
-| **ZSTD_DECOMPRESS_TO_STRING** | ✅ | ❌ | ❌ | Neither emulator |
+| **ZSTD_COMPRESS** | ❌ | ❌ | ✅ | Neither emulator |
+| **ZSTD_DECOMPRESS_TO_BYTES** | ❌ | ❌ | ✅ | Neither emulator |
+| **ZSTD_DECOMPRESS_TO_STRING** | ❌ | ❌ | ✅ | Neither emulator |
 
 ### SQL — Graph Functions
 
-| Function | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
-| **EDGES, NODES, PATH, PATH_FIRST, PATH_LAST, PATH_LENGTH** | ✅ | ❌ | ❌ | Neither emulator |
-| **IS_ACYCLIC, IS_SIMPLE, IS_TRAIL** | ✅ | ❌ | ❌ | Neither emulator |
-| **ELEMENT_ID, ELEMENT_DEFINITION_NAME, LABELS, PROPERTY_NAMES** | ✅ | ❌ | ❌ | Neither emulator |
-| **SOURCE_NODE_ID, DESTINATION_NODE_ID** | ✅ | ❌ | ❌ | Neither emulator |
+| **EDGES, NODES, PATH, PATH_FIRST, PATH_LAST, PATH_LENGTH** | ❌ | ❌ | ✅ | Neither emulator |
+| **IS_ACYCLIC, IS_SIMPLE, IS_TRAIL** | ❌ | ❌ | ✅ | Neither emulator |
+| **ELEMENT_ID, ELEMENT_DEFINITION_NAME, LABELS, PROPERTY_NAMES** | ❌ | ❌ | ✅ | Neither emulator |
+| **SOURCE_NODE_ID, DESTINATION_NODE_ID** | ❌ | ❌ | ✅ | Neither emulator |
 
 ### INFORMATION_SCHEMA
 
-| Virtual Table | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Virtual Table | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------------|:---:|:---:|:---:|----------------|
 | **TABLES** | ✅ | ✅ | ✅ | |
 | **COLUMNS** | ✅ | ✅ | ✅ | |
@@ -576,34 +576,34 @@ Legend:
 | **VIEWS** | ✅ | ✅ | ✅ | |
 | **SEQUENCES** | ✅ | ✅ | ✅ | |
 | **SEQUENCE_OPTIONS** | ✅ | ✅ | ✅ | |
-| **COLUMN_OPTIONS** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **KEY_COLUMN_USAGE** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **DATABASE_OPTIONS** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **CONSTRAINT_TABLE_USAGE** | ✅ | ✅ | ❌ | Go emulator: not supported |
-| **CHANGE_STREAMS** | ✅ | ❌ | ❌ | Neither emulator |
-| **SPANNER_SYS (runtime stats)** | ✅ | ❌ | ❌ | Neither emulator |
+| **COLUMN_OPTIONS** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **KEY_COLUMN_USAGE** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **DATABASE_OPTIONS** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **CONSTRAINT_TABLE_USAGE** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **CHANGE_STREAMS** | ❌ | ❌ | ✅ | Neither emulator |
+| **SPANNER_SYS (runtime stats)** | ❌ | ❌ | ✅ | Neither emulator |
 
 ### Advanced Features
 
-| Feature | Cloud Spanner | In-Memory | Go Emulator | What's Missing |
+| Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
-| **Change streams** | ✅ | ❌ | ✅ | In-Memory: not supported |
-| **Stale reads** | ✅ | ❌ | ✅ | In-Memory: params accepted but ignored |
-| **Point-in-time recovery (PITR)** | ✅ | ❌ | ❌ | Neither emulator |
-| **Spanner Graph** | ✅ | ❌ | ❌ | Neither emulator |
-| **Full-text search indexes** | ✅ | ❌ | ⚠️ | Go: partial support |
-| **Row deletion policies** | ✅ | ❌ | ✅ | In-Memory: not supported |
-| **PostgreSQL dialect** | ✅ | ❌ | ✅ | In-Memory: GoogleSQL only |
-| **TLS / HTTPS** | ✅ | ❌ | ❌ | Neither emulator |
-| **IAM / Permissions / Roles** | ✅ | ❌ | ❌ | Neither emulator |
-| **Audit logging** | ✅ | ❌ | ❌ | Neither emulator |
-| **Backup / Restore** | ✅ | ❌ | ❌ | Neither emulator |
-| **Request / Transaction tags** | ✅ | ❌ | ❌ | Neither emulator |
-| **Fine-grained access control** | ✅ | ❌ | ❌ | Neither emulator |
-| **Customer-managed encryption (CMEK)** | ✅ | ❌ | ❌ | Neither emulator |
-| **Fault injection** | ❌ | ✅ | ❌ | In-Memory exclusive feature |
-| **Request/SQL logging** | ❌ | ✅ | ❌ | In-Memory exclusive feature |
-| **State persistence (export/import)** | ❌ | ✅ | ❌ | In-Memory exclusive feature |
+| **Change streams** | ❌ | ✅ | ✅ | In-Memory: not supported |
+| **Stale reads** | ❌ | ✅ | ✅ | In-Memory: params accepted but ignored |
+| **Point-in-time recovery (PITR)** | ❌ | ❌ | ✅ | Neither emulator |
+| **Spanner Graph** | ❌ | ❌ | ✅ | Neither emulator |
+| **Full-text search indexes** | ❌ | ⚠️ | ✅ | Go: partial support |
+| **Row deletion policies** | ❌ | ✅ | ✅ | In-Memory: not supported |
+| **PostgreSQL dialect** | ❌ | ✅ | ✅ | In-Memory: GoogleSQL only |
+| **TLS / HTTPS** | ❌ | ❌ | ✅ | Neither emulator |
+| **IAM / Permissions / Roles** | ❌ | ❌ | ✅ | Neither emulator |
+| **Audit logging** | ❌ | ❌ | ✅ | Neither emulator |
+| **Backup / Restore** | ❌ | ❌ | ✅ | Neither emulator |
+| **Request / Transaction tags** | ❌ | ❌ | ✅ | Neither emulator |
+| **Fine-grained access control** | ❌ | ❌ | ✅ | Neither emulator |
+| **Customer-managed encryption (CMEK)** | ❌ | ❌ | ✅ | Neither emulator |
+| **Fault injection** | ✅ | ❌ | ❌ | In-Memory exclusive feature |
+| **Request/SQL logging** | ✅ | ❌ | ❌ | In-Memory exclusive feature |
+| **State persistence (export/import)** | ✅ | ❌ | ❌ | In-Memory exclusive feature |
 
 ---
 
