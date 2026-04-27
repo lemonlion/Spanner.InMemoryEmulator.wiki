@@ -87,7 +87,7 @@ Legend:
 | ↳ Table interleaving (INTERLEAVE IN PARENT) | ✅ | ✅ | ✅ | |
 | ↳ ON DELETE CASCADE/NO ACTION | ✅ | ✅ | ✅ | |
 | ↳ IF NOT EXISTS | ✅ | ✅ | ✅ | |
-| ↳ Row deletion policies | ❌ | ✅ | ✅ | In-Memory: not implemented |
+| ↳ Row deletion policies | ⚠️ | ✅ | ✅ | In-Memory: DDL accepted, not enforced at runtime |
 | **ALTER TABLE** | ✅ | ✅ | ✅ | |
 | ↳ ADD COLUMN | ✅ | ✅ | ✅ | |
 | ↳ DROP COLUMN | ✅ | ✅ | ✅ | |
@@ -148,9 +148,9 @@ Legend:
 | **Single-use transactions** | ✅ | ✅ | ✅ | |
 | **Partitioned DML transactions** | ✅ | ✅ | ✅ | |
 | **Transaction rollback + undo** | ✅ | ✅ | ✅ | |
-| **Stale reads (exact staleness)** | ❌ | ✅ | ✅ | In-Memory: accepts params but always returns current data |
-| **Stale reads (max staleness)** | ❌ | ✅ | ✅ | In-Memory: accepts params but always returns current data |
-| **Stale reads (min read timestamp)** | ❌ | ✅ | ✅ | In-Memory: accepts params but always returns current data |
+| **Stale reads (exact staleness)** | ⚠️ | ✅ | ✅ | In-Memory: accepts params but always returns current data |
+| **Stale reads (max staleness)** | ⚠️ | ✅ | ✅ | In-Memory: accepts params but always returns current data |
+| **Stale reads (min read timestamp)** | ⚠️ | ✅ | ✅ | In-Memory: accepts params but always returns current data |
 | **MVCC / snapshot isolation** | ❌ | ❌ | ✅ | Neither emulator implements true MVCC |
 
 ### Type System
@@ -171,7 +171,7 @@ Legend:
 | **STRUCT** | ✅ | ✅ | ✅ | |
 | **PROTO** | ❌ | ❌ | ✅ | Neither emulator |
 | **ENUM** (proto-based) | ❌ | ❌ | ✅ | Neither emulator |
-| **INTERVAL** | ❌ | ✅ | ✅ | In-Memory: not supported |
+| **INTERVAL** | ✅ | ✅ | ✅ | |
 | **TOKENLIST** | ❌ | ✅ | ✅ | In-Memory: no full-text search index support |
 | **UUID** | ❌ | ❌ | ✅ | Neither emulator (GENERATE_UUID returns STRING) |
 
@@ -192,7 +192,7 @@ Legend:
 | **Subqueries (scalar, EXISTS, IN, ARRAY)** | ✅ | ✅ | ✅ | |
 | **Correlated subqueries** | ✅ | ✅ | ✅ | |
 | **QUALIFY** | ✅ | ❌ | ✅ | Go emulator does not support QUALIFY |
-| **TABLESAMPLE** | ❌ | ✅ | ✅ | In-Memory: not supported |
+| **TABLESAMPLE** | ✅ | ✅ | ✅ | |
 | **Query hints (@{...})** | ⚠️ | ✅ | ✅ | In-Memory: parsed and ignored (no optimizer) |
 | **Parameterized queries** | ✅ | ✅ | ✅ | |
 | **STRUCT constructors** | ✅ | ✅ | ✅ | |
@@ -333,10 +333,10 @@ Legend:
 | **PENDING_COMMIT_TIMESTAMP** | ✅ | ✅ | ✅ | |
 | **ADDDATE** | ✅ | ❌ | ✅ | Go emulator: "Function not found" |
 | **SUBDATE** | ✅ | ❌ | ✅ | Go emulator: "Function not found" |
-| **MAKE_INTERVAL** | ❌ | ✅ | ✅ | In-Memory: no INTERVAL type support |
-| **JUSTIFY_DAYS** | ❌ | ✅ | ✅ | In-Memory: no INTERVAL type support |
-| **JUSTIFY_HOURS** | ❌ | ✅ | ✅ | In-Memory: no INTERVAL type support |
-| **JUSTIFY_INTERVAL** | ❌ | ✅ | ✅ | In-Memory: no INTERVAL type support |
+| **MAKE_INTERVAL** | ✅ | ✅ | ✅ | |
+| **JUSTIFY_DAYS** | ✅ | ✅ | ✅ | |
+| **JUSTIFY_HOURS** | ✅ | ✅ | ✅ | |
+| **JUSTIFY_INTERVAL** | ✅ | ✅ | ✅ | |
 | **STRING(Timestamp)** | ✅ | ✅ | ✅ | |
 
 ### SQL — Aggregate Functions
@@ -375,9 +375,9 @@ Legend:
 | **NTH_VALUE** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **IS_FIRST** | ✅ | ❌ | ✅ | Go emulator: not supported |
 | **Aggregate OVER (SUM, AVG, etc.)** | ✅ | ❌ | ✅ | Go emulator: not supported |
-| **NTILE** | ❌ | ❌ | ✅ | Neither emulator |
-| **PERCENT_RANK** | ❌ | ❌ | ✅ | Neither emulator |
-| **CUME_DIST** | ❌ | ❌ | ✅ | Neither emulator |
+| **NTILE** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **PERCENT_RANK** | ✅ | ❌ | ✅ | Go emulator: not supported |
+| **CUME_DIST** | ✅ | ❌ | ✅ | Go emulator: not supported |
 
 ### SQL — Array Functions
 
@@ -588,11 +588,11 @@ Legend:
 | Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
 | **Change streams** | ❌ | ✅ | ✅ | In-Memory: not supported |
-| **Stale reads** | ❌ | ✅ | ✅ | In-Memory: params accepted but ignored |
+| **Stale reads** | ⚠️ | ✅ | ✅ | In-Memory: params accepted but ignored |
 | **Point-in-time recovery (PITR)** | ❌ | ❌ | ✅ | Neither emulator |
 | **Spanner Graph** | ❌ | ❌ | ✅ | Neither emulator |
 | **Full-text search indexes** | ❌ | ⚠️ | ✅ | Go: partial support |
-| **Row deletion policies** | ❌ | ✅ | ✅ | In-Memory: not supported |
+| **Row deletion policies** | ⚠️ | ✅ | ✅ | In-Memory: DDL accepted, not enforced |
 | **PostgreSQL dialect** | ❌ | ✅ | ✅ | In-Memory: GoogleSQL only |
 | **TLS / HTTPS** | ❌ | ❌ | ✅ | Neither emulator |
 | **IAM / Permissions / Roles** | ❌ | ❌ | ✅ | Neither emulator |
@@ -614,7 +614,7 @@ Legend:
 | | In-Memory Emulator | Go (Docker) Emulator |
 |---|:---:|:---:|
 | **Functions supported (of ~170 applicable)** | ~160 | ~95 |
-| **Window functions** | 10 of 13 | 0 of 13 |
+| **Window functions** | 13 of 13 | 0 of 13 |
 | **THEN RETURN** | ✅ | ❌ |
 | **QUALIFY clause** | ✅ | ❌ |
 | **Hash functions** | 5 of 5 | 0 of 5 |
@@ -623,11 +623,11 @@ Legend:
 | **Full-text search** | 0 of 15 | ~10 of 15 (partial) |
 | **INFORMATION_SCHEMA tables** | 16 of 18+ | 12 of 18+ |
 | **Admin API (Database + Instance)** | ❌ | ✅ |
-| **Stale reads** | ❌ | ✅ |
+| **Stale reads** | ⚠️ | ✅ |
 | **Change streams** | ❌ | ✅ |
 | **PostgreSQL dialect** | ❌ | ✅ |
-| **INTERVAL type** | ❌ | ✅ |
-| **Row deletion policies** | ❌ | ✅ |
+| **INTERVAL type** | ✅ | ✅ |
+| **Row deletion policies** | ⚠️ | ✅ |
 | **Fault injection** | ✅ | ❌ |
 | **Request/SQL logging** | ✅ | ❌ |
 | **State persistence** | ✅ | ❌ |
@@ -649,7 +649,7 @@ Legend:
 ### Docker (Go) Emulator
 
 - Parity verification (ensure in-memory matches real behavior)
-- Testing features not yet in the in-memory emulator (change streams, stale reads)
+- Testing features not yet in the in-memory emulator (change streams)
 - Testing PostgreSQL dialect compatibility
 - Admin API testing (CreateDatabase, CreateInstance, etc.)
 - End-to-end testing with multiple services
