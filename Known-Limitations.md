@@ -35,6 +35,8 @@ These features are deliberately not implemented:
 | **Request charges** | Reflects actual work | Not tracked | |
 | **Partitioning** | Real partition splits | Single partition returned (stub) | PartitionQuery/PartitionRead return one partition |
 | **EXTRACT default timezone** | `America/Los_Angeles` | `America/Los_Angeles` | Matches real Spanner's default |
+| **Full-text search** | BM25 scoring, NLP tokenization, inverted indexes | Approximate: case-insensitive word matching, simple TF scoring | See [Feature Comparison](Feature-Comparison) for per-function details |
+| **SEARCH indexes** | CREATE SEARCH INDEX builds inverted index | DDL accepted as no-op | Search functions work via in-memory token matching |
 
 ## Go Emulator Divergences
 

@@ -108,7 +108,7 @@ Legend:
 | ↳ Referential actions (ON DELETE) | ✅ | ✅ | ✅ | |
 | **Sequences (CREATE/DROP)** | ✅ | ✅ | ✅ | |
 | **CREATE CHANGE STREAM** | ✅ | ❌ | ✅ | In-Memory: not supported |
-| **CREATE SEARCH INDEX** | ❌ | ⚠️ | ✅ | Go: accepts OPTIONS but no action; In-Memory: not supported |
+| **CREATE SEARCH INDEX** | ⚠️ | ⚠️ | ✅ | In-Memory: DDL accepted (no-op); Go: accepts OPTIONS but no action |
 | **Named schemas (CREATE SCHEMA)** | ❌ | ❌ | ✅ | Neither emulator |
 | **CREATE MODEL (Spanner AI)** | ❌ | ❌ | ✅ | Neither emulator |
 | **Spanner Graph (CREATE PROPERTY GRAPH)** | ❌ | ❌ | ✅ | Neither emulator |
@@ -172,7 +172,7 @@ Legend:
 | **PROTO** | ❌ | ❌ | ✅ | Neither emulator |
 | **ENUM** (proto-based) | ❌ | ❌ | ✅ | Neither emulator |
 | **INTERVAL** | ✅ | ✅ | ✅ | |
-| **TOKENLIST** | ❌ | ✅ | ✅ | In-Memory: no full-text search index support |
+| **TOKENLIST** | ⚠️ | ✅ | ✅ | In-Memory: approximate (case-insensitive word tokenization) |
 | **UUID** | ❌ | ❌ | ✅ | Neither emulator (GENERATE_UUID returns STRING) |
 
 ### SQL — Query Clauses
@@ -518,21 +518,21 @@ Legend:
 
 | Function | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |----------|:---:|:---:|:---:|----------------|
-| **SEARCH** | ❌ | ⚠️ | ✅ | Go: partial (limited parameter handling) |
-| **SEARCH_SUBSTRING** | ❌ | ⚠️ | ✅ | Go: partial |
-| **SEARCH_NGRAMS** | ❌ | ⚠️ | ✅ | Go: partial |
-| **SCORE** | ❌ | ⚠️ | ✅ | Go: accepts `options` but ignores it |
-| **SCORE_NGRAMS** | ❌ | ⚠️ | ✅ | Go: partial |
-| **SNIPPET** | ❌ | ❌ | ✅ | Neither emulator |
-| **TOKEN** | ❌ | ⚠️ | ✅ | Go: partial |
-| **TOKENIZE_FULLTEXT** | ❌ | ⚠️ | ✅ | Go: limited content_type/token_category |
-| **TOKENIZE_SUBSTRING** | ❌ | ⚠️ | ✅ | Go: limited parameter handling |
-| **TOKENIZE_NGRAMS** | ❌ | ⚠️ | ✅ | Go: limited parameter handling |
-| **TOKENIZE_NUMBER** | ❌ | ⚠️ | ✅ | Go: partial |
-| **TOKENIZE_BOOL** | ❌ | ⚠️ | ✅ | Go: partial |
-| **TOKENIZE_JSON** | ❌ | ❌ | ✅ | Neither emulator |
-| **TOKENLIST_CONCAT** | ❌ | ⚠️ | ✅ | Go: partial |
-| **DEBUG_TOKENLIST** | ❌ | ❌ | ✅ | Neither emulator |
+| **SEARCH** | ⚠️ | ⚠️ | ✅ | In-Memory: approximate (rquery/words/words_phrase dialects); Go: partial |
+| **SEARCH_SUBSTRING** | ⚠️ | ⚠️ | ✅ | In-Memory: approximate (substring match with relative_search_type); Go: partial |
+| **SEARCH_NGRAMS** | ⚠️ | ⚠️ | ✅ | In-Memory: approximate (n-gram fuzzy match); Go: partial |
+| **SCORE** | ⚠️ | ⚠️ | ✅ | In-Memory: approximate (TF + bigram bonus); Go: accepts `options` but ignores it |
+| **SCORE_NGRAMS** | ⚠️ | ⚠️ | ✅ | In-Memory: approximate (Jaccard trigram coefficient); Go: partial |
+| **SNIPPET** | ⚠️ | ❌ | ✅ | In-Memory: approximate (JSON with highlights); Go: not supported |
+| **TOKEN** | ⚠️ | ⚠️ | ✅ | In-Memory: exact-match tokenization; Go: partial |
+| **TOKENIZE_FULLTEXT** | ⚠️ | ⚠️ | ✅ | In-Memory: case-insensitive word splitting; Go: limited content_type/token_category |
+| **TOKENIZE_SUBSTRING** | ⚠️ | ⚠️ | ✅ | In-Memory: word-based n-gram generation; Go: limited parameter handling |
+| **TOKENIZE_NGRAMS** | ⚠️ | ⚠️ | ✅ | In-Memory: raw-text n-gram generation; Go: limited parameter handling |
+| **TOKENIZE_NUMBER** | ⚠️ | ⚠️ | ✅ | In-Memory: equality-only (no range queries); Go: partial |
+| **TOKENIZE_BOOL** | ⚠️ | ⚠️ | ✅ | In-Memory: y/n token; Go: partial |
+| **TOKENIZE_JSON** | ⚠️ | ❌ | ✅ | In-Memory: flattened path=value tokens; Go: not supported |
+| **TOKENLIST_CONCAT** | ⚠️ | ⚠️ | ✅ | In-Memory: merges token sets; Go: partial |
+| **DEBUG_TOKENLIST** | ⚠️ | ❌ | ✅ | In-Memory: comma-separated token list; Go: not supported |
 
 ### SQL — Spanner AI Functions
 
@@ -591,7 +591,7 @@ Legend:
 | **Stale reads** | ⚠️ | ✅ | ✅ | In-Memory: params accepted but ignored |
 | **Point-in-time recovery (PITR)** | ❌ | ❌ | ✅ | Neither emulator |
 | **Spanner Graph** | ❌ | ❌ | ✅ | Neither emulator |
-| **Full-text search indexes** | ❌ | ⚠️ | ✅ | Go: partial support |
+| **Full-text search indexes** | ⚠️ | ⚠️ | ✅ | In-Memory: DDL accepted (no-op), HIDDEN columns, named args; Go: partial support |
 | **Row deletion policies** | ⚠️ | ✅ | ✅ | In-Memory: DDL accepted, not enforced |
 | **PostgreSQL dialect** | ❌ | ✅ | ✅ | In-Memory: GoogleSQL only |
 | **TLS / HTTPS** | ❌ | ❌ | ✅ | Neither emulator |
@@ -613,14 +613,14 @@ Legend:
 
 | | In-Memory Emulator | Go (Docker) Emulator |
 |---|:---:|:---:|
-| **Functions supported (of ~170 applicable)** | ~160 | ~95 |
+| **Functions supported (of ~185 applicable)** | ~175 | ~95 |
 | **Window functions** | 13 of 13 | 0 of 13 |
 | **THEN RETURN** | ✅ | ❌ |
 | **QUALIFY clause** | ✅ | ❌ |
 | **Hash functions** | 5 of 5 | 0 of 5 |
 | **NET functions** | 10 of 10 | 0 of 10 |
 | **Vector functions** | 3 of 6 | 0 of 6 |
-| **Full-text search** | 0 of 15 | ~10 of 15 (partial) |
+| **Full-text search** | 15 of 15 (approximate) | ~10 of 15 (partial) |
 | **INFORMATION_SCHEMA tables** | 16 of 18+ | 12 of 18+ |
 | **Admin API (Database + Instance)** | ❌ | ✅ |
 | **Stale reads** | ⚠️ | ✅ |

@@ -31,7 +31,9 @@ Starting with 1.0, the public API follows [Semantic Versioning](https://semver.o
 ### Patch Releases
 
 | Version | Notes |
-|---------|-------|| 1.0.10 | GCP function parity push: ADDDATE/SUBDATE aliases, SPLIT_SUBSTR, BIT_REVERSE, IS_FIRST window function, JSON_VALUE_ARRAY, JSON_ARRAY_APPEND, JSON_ARRAY_INSERT, JSON_CONTAINS, JSON_REMOVE, SAFE_TO_JSON, typed array converters (FLOAT64_ARRAY, INT64_ARRAY, BOOL_ARRAY, STRING_ARRAY, FLOAT32_ARRAY), NET.IP_NET_MASK, NET.IP_TRUNC, NET.IPV4_FROM_INT64, NET.IPV4_TO_INT64, 57 new integration tests |
+|---------|-------|
+| 1.0.13 | **Full-text search**: All 15 FTS functions (SEARCH, SEARCH_SUBSTRING, SEARCH_NGRAMS, SCORE, SCORE_NGRAMS, SNIPPET, TOKEN, TOKENIZE_FULLTEXT/SUBSTRING/NGRAMS/NUMBER/BOOL/JSON, TOKENLIST_CONCAT, DEBUG_TOKENLIST), TOKENLIST type, HIDDEN columns, named argument syntax (`dialect => 'words'`), CREATE/DROP SEARCH INDEX DDL (no-op), 46 new integration tests |
+| 1.0.12 | Window functions (NTILE, PERCENT_RANK, CUME_DIST, NTH_VALUE), TABLESAMPLE, INTERVAL type, Row Deletion Policies || 1.0.10 | GCP function parity push: ADDDATE/SUBDATE aliases, SPLIT_SUBSTR, BIT_REVERSE, IS_FIRST window function, JSON_VALUE_ARRAY, JSON_ARRAY_APPEND, JSON_ARRAY_INSERT, JSON_CONTAINS, JSON_REMOVE, SAFE_TO_JSON, typed array converters (FLOAT64_ARRAY, INT64_ARRAY, BOOL_ARRAY, STRING_ARRAY, FLOAT32_ARRAY), NET.IP_NET_MASK, NET.IP_TRUNC, NET.IPV4_FROM_INT64, NET.IPV4_TO_INT64, 57 new integration tests |
 | 1.0.9 | Bug fixes, change streams, additional test coverage || 1.0.8 | Major feature parity push: QUALIFY clause, generated/default column enforcement, ALTER TABLE ALTER COLUMN/ADD CONSTRAINT/DROP CONSTRAINT/SET ON DELETE, IF EXISTS/IF NOT EXISTS for CREATE/DROP TABLE/INDEX, JSON conversion functions (BOOL/INT64/FLOAT64/STRING/LAX_*), trig functions, vector distance, NET.* functions, Base32/Base64, GENERATE_UUID, STDDEV/VARIANCE, ARRAY_IS_DISTINCT, JSON_ARRAY/JSON_OBJECT/JSON_STRIP_NULLS, SAFE. prefix, 64 new integration tests |
 | 1.0.7 | Added 50+ SQL functions, SAFE prefix, QUALIFY parser, statistical aggregates |
 | 1.0.6 | Bug fixes and test coverage improvements |
