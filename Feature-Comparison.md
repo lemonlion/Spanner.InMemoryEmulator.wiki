@@ -107,7 +107,7 @@ Legend:
 | **FOREIGN KEY constraints** | ✅ | ✅ | ✅ | |
 | ↳ Referential actions (ON DELETE) | ✅ | ✅ | ✅ | |
 | **Sequences (CREATE/DROP)** | ✅ | ✅ | ✅ | |
-| **CREATE CHANGE STREAM** | ✅ | ❌ | ✅ | In-Memory: not supported |
+| **CREATE CHANGE STREAM** | ❌ | ❌ | ✅ | Neither emulator supports change stream DDL |
 | **CREATE SEARCH INDEX** | ⚠️ | ⚠️ | ✅ | In-Memory: DDL accepted (no-op); Go: accepts OPTIONS but no action |
 | **Named schemas (CREATE SCHEMA)** | ❌ | ❌ | ✅ | Neither emulator |
 | **CREATE MODEL (Spanner AI)** | ❌ | ❌ | ✅ | Neither emulator |
@@ -587,7 +587,7 @@ Legend:
 
 | Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
-| **Change streams** | ❌ | ✅ | ✅ | In-Memory: not supported |
+| **Change streams** | ❌ | ⚠️ | ✅ | Go: limited read support only; DDL not supported |
 | **Stale reads** | ✅ | ✅ | ✅ | In-Memory: params accepted, returns current data (no MVCC) |
 | **Point-in-time recovery (PITR)** | ❌ | ❌ | ✅ | Neither emulator |
 | **Spanner Graph** | ❌ | ❌ | ✅ | Neither emulator |
@@ -624,7 +624,7 @@ Legend:
 | **INFORMATION_SCHEMA tables** | 16 of 18+ | 12 of 18+ |
 | **Admin API (Database + Instance)** | ✅ | ✅ |
 | **Stale reads** | ✅ | ✅ |
-| **Change streams** | ❌ | ✅ |
+| **Change streams** | ❌ | ⚠️ |
 | **PostgreSQL dialect** | ❌ | ✅ |
 | **INTERVAL type** | ✅ | ✅ |
 | **Row deletion policies** | ⚠️ | ✅ |
