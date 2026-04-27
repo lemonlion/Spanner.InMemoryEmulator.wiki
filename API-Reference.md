@@ -40,6 +40,8 @@ In-process gRPC server implementing the Spanner API.
 | `Port` | Bound port number |
 | `Database` | Backing InMemorySpannerDatabase |
 | `Service` | FakeSpannerService for fault injection/logging |
+| `OnRequestReceived` | Shorthand for `Service.OnRequestReceived` — see [Observer Callbacks](Observer-Callbacks) |
+| `OnResponseSent` | Shorthand for `Service.OnResponseSent` — see [Observer Callbacks](Observer-Callbacks) |
 
 ### FakeSpannerServerOptions
 
@@ -53,10 +55,12 @@ In-process gRPC server implementing the Spanner API.
 
 | Member | Description |
 |--------|-------------|
-| `FaultInjector` | Delegate for injecting gRPC errors |
-| `RequestLog` | All gRPC requests received |
-| `SqlLog` | All SQL statements executed |
+| `FaultInjector` | Delegate for injecting gRPC errors — see [Fault Injection](Fault-Injection) |
+| `RequestLog` | All gRPC requests received — see [Request Logging](Request-Logging) |
+| `SqlLog` | All SQL statements executed — see [Request Logging](Request-Logging) |
 | `ClearLogs()` | Clear all log entries |
+| `OnRequestReceived` | Real-time callback before execution — see [Observer Callbacks](Observer-Callbacks) |
+| `OnResponseSent` | Real-time callback after execution — see [Observer Callbacks](Observer-Callbacks) |
 
 ### ServiceCollectionExtensions
 

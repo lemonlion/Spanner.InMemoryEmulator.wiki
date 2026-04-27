@@ -14,6 +14,7 @@
 | **Thread safety** | Full (in-process) | N/A (separate process) | N/A (network) |
 | **Fault injection** | Built-in (4 factory methods + custom lambda) | ❌ Not available | ❌ Not available |
 | **Request logging** | Built-in (RequestLog + SqlLog) | ❌ Not available | Cloud Logging |
+| **Observer callbacks** | Built-in (OnRequestReceived + OnResponseSent) | ❌ Not available | ❌ Not available |
 | **State persistence** | Export/Import JSON, auto-persist | ❌ In-memory only (lost on restart) | Managed |
 | **Multiple databases** | ✅ Supported | ✅ Supported | ✅ Supported |
 | **PostgreSQL dialect** | ❌ GoogleSQL only | ✅ Supported | ✅ Supported |
@@ -606,6 +607,7 @@ Legend:
 | **Customer-managed encryption (CMEK)** | ❌ | ❌ | ✅ | Neither emulator |
 | **Fault injection** | ✅ | ❌ | ❌ | In-Memory exclusive feature |
 | **Request/SQL logging** | ✅ | ❌ | ❌ | In-Memory exclusive feature |
+| **Observer callbacks** | ✅ | ❌ | ❌ | In-Memory exclusive feature |
 | **State persistence (export/import)** | ✅ | ❌ | ❌ | In-Memory exclusive feature |
 
 ---
@@ -633,6 +635,7 @@ Legend:
 | **Row deletion policies** | ⚠️ | ✅ |
 | **Fault injection** | ✅ | ❌ |
 | **Request/SQL logging** | ✅ | ❌ |
+| **Observer callbacks** | ✅ | ❌ |
 | **State persistence** | ✅ | ❌ |
 
 ---

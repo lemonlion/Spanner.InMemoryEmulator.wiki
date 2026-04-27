@@ -83,6 +83,8 @@ server.Service.FaultInjector = (method, req) =>
 
 ## Request Logging
 
+See the dedicated [Request Logging](Request-Logging) page.
+
 ```csharp
 // All gRPC requests
 var requests = server.Service.RequestLog;
@@ -90,14 +92,24 @@ var requests = server.Service.RequestLog;
 // SQL statements only
 var queries = server.Service.SqlLog;
 
-// Assert on specific patterns
-Assert.Contains(server.Service.SqlLog, e => e.Sql.Contains("INSERT INTO Users"));
-
 // Clear logs between tests
 server.Service.ClearLogs();
 ```
 
+## Observer Callbacks
+
+> **New in v1.0.20** — See the dedicated [Observer Callbacks](Observer-Callbacks) page.
+
+Real-time `OnRequestReceived` and `OnResponseSent` callbacks fire as gRPC methods execute. They complement `RequestLog`/`SqlLog` (post-hoc) and `FaultInjector` (pre-execution). Both can be active simultaneously:
+
+```csharp
+server.OnRequestReceived = e => Console.WriteLine($"→ {e.MethodName}");
+server.OnResponseSent = e => Console.WriteLine($"← {e.MethodName} ({e.Duration.TotalMilliseconds:F1}ms)");
+```
+
 ## See Also
 
+- [Request Logging](Request-Logging) — Post-hoc request and SQL logging
+- [Observer Callbacks](Observer-Callbacks) — Real-time request/response observation
 - [Transactions](Transactions) — Retry-on-abort behavior
 - [Troubleshooting](Troubleshooting) — Common issues

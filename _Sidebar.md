@@ -20,6 +20,8 @@
 - [Unit Testing](Unit-Testing)
 - [Seeding Data](Seeding-Data)
 - [Fault Injection](Fault-Injection)
+- [Request Logging](Request-Logging)
+- [Observer Callbacks](Observer-Callbacks)
 
 **Configuration**
 - [State Persistence](State-Persistence)
