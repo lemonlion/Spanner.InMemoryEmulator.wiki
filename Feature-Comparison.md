@@ -148,9 +148,9 @@ Legend:
 | **Single-use transactions** | ✅ | ✅ | ✅ | |
 | **Partitioned DML transactions** | ✅ | ✅ | ✅ | |
 | **Transaction rollback + undo** | ✅ | ✅ | ✅ | |
-| **Stale reads (exact staleness)** | ⚠️ | ✅ | ✅ | In-Memory: accepts params but always returns current data |
-| **Stale reads (max staleness)** | ⚠️ | ✅ | ✅ | In-Memory: accepts params but always returns current data |
-| **Stale reads (min read timestamp)** | ⚠️ | ✅ | ✅ | In-Memory: accepts params but always returns current data |
+| **Stale reads (exact staleness)** | ✅ | ✅ | ✅ | In-Memory: accepts params, returns current data (no MVCC) |
+| **Stale reads (max staleness)** | ✅ | ✅ | ✅ | In-Memory: accepts params, returns current data (no MVCC) |
+| **Stale reads (min read timestamp)** | ✅ | ✅ | ✅ | In-Memory: accepts params, returns current data (no MVCC) |
 | **MVCC / snapshot isolation** | ❌ | ❌ | ✅ | Neither emulator implements true MVCC |
 
 ### Type System
@@ -169,11 +169,11 @@ Legend:
 | **JSON** | ✅ | ✅ | ✅ | |
 | **ARRAY\<T>** | ✅ | ✅ | ✅ | |
 | **STRUCT** | ✅ | ✅ | ✅ | |
-| **PROTO** | ❌ | ❌ | ✅ | Neither emulator |
-| **ENUM** (proto-based) | ❌ | ❌ | ✅ | Neither emulator |
+| **PROTO** | ⚠️ | ❌ | ✅ | In-Memory: TypeConverter stub only (no DDL, no proto descriptors) |
+| **ENUM** (proto-based) | ⚠️ | ❌ | ✅ | In-Memory: TypeConverter stub only (no DDL, no proto descriptors) |
 | **INTERVAL** | ✅ | ✅ | ✅ | |
 | **TOKENLIST** | ⚠️ | ✅ | ✅ | In-Memory: approximate (case-insensitive word tokenization) |
-| **UUID** | ❌ | ❌ | ✅ | Neither emulator (GENERATE_UUID returns STRING) |
+| **UUID** | ✅ | ❌ | ✅ | Go emulator: not supported |
 
 ### SQL — Query Clauses
 
@@ -505,7 +505,7 @@ Legend:
 | **CASE** | ✅ | ✅ | ✅ | |
 | **ERROR** | ✅ | ✅ | ✅ | |
 | **GENERATE_UUID** | ✅ | ❌ | ✅ | Go emulator: not supported |
-| **NEW_UUID** (returns UUID type) | ❌ | ❌ | ✅ | Neither emulator (no UUID type) |
+| **NEW_UUID** (returns UUID type) | ✅ | ❌ | ✅ | Go emulator: not supported |
 
 ### SQL — Sequence Functions
 
@@ -588,7 +588,7 @@ Legend:
 | Feature | In-Memory | Go Emulator | Cloud Spanner | What's Missing |
 |---------|:---:|:---:|:---:|----------------|
 | **Change streams** | ❌ | ✅ | ✅ | In-Memory: not supported |
-| **Stale reads** | ⚠️ | ✅ | ✅ | In-Memory: params accepted but ignored |
+| **Stale reads** | ✅ | ✅ | ✅ | In-Memory: params accepted, returns current data (no MVCC) |
 | **Point-in-time recovery (PITR)** | ❌ | ❌ | ✅ | Neither emulator |
 | **Spanner Graph** | ❌ | ❌ | ✅ | Neither emulator |
 | **Full-text search indexes** | ⚠️ | ⚠️ | ✅ | In-Memory: DDL accepted (no-op), HIDDEN columns, named args; Go: partial support |
@@ -613,7 +613,7 @@ Legend:
 
 | | In-Memory Emulator | Go (Docker) Emulator |
 |---|:---:|:---:|
-| **Functions supported (of ~185 applicable)** | ~175 | ~95 |
+| **Functions supported (of ~185 applicable)** | ~177 | ~95 |
 | **Window functions** | 13 of 13 | 0 of 13 |
 | **THEN RETURN** | ✅ | ❌ |
 | **QUALIFY clause** | ✅ | ❌ |
@@ -622,8 +622,8 @@ Legend:
 | **Vector functions** | 6 of 6 | 0 of 6 |
 | **Full-text search** | 15 of 15 (approximate) | ~10 of 15 (partial) |
 | **INFORMATION_SCHEMA tables** | 16 of 18+ | 12 of 18+ |
-| **Admin API (Database + Instance)** | ❌ | ✅ |
-| **Stale reads** | ⚠️ | ✅ |
+| **Admin API (Database + Instance)** | ✅ | ✅ |
+| **Stale reads** | ✅ | ✅ |
 | **Change streams** | ❌ | ✅ |
 | **PostgreSQL dialect** | ❌ | ✅ |
 | **INTERVAL type** | ✅ | ✅ |
@@ -644,14 +644,13 @@ Legend:
 - Fast feedback loops (~1ms startup)
 - Deterministic, reproducible test runs
 - No external dependencies
-- When you need query-level testing (160+ SQL functions)
+- When you need query-level testing (175+ SQL functions)
 
 ### Docker (Go) Emulator
 
 - Parity verification (ensure in-memory matches real behavior)
 - Testing features not yet in the in-memory emulator (change streams)
 - Testing PostgreSQL dialect compatibility
-- Admin API testing (CreateDatabase, CreateInstance, etc.)
 - End-to-end testing with multiple services
 
 ### Cloud Spanner

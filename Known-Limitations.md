@@ -21,7 +21,6 @@ These features are deliberately not implemented:
 | **IAM / auth** | No authentication or authorization checks |
 | **Spanner Graph / GQL** | Not in scope |
 | **Change streams** | Planned for a future release |
-| **Stale reads** | Planned for a future release |
 | **THEN RETURN** | Planned for a future release |
 
 ## Known Divergences
