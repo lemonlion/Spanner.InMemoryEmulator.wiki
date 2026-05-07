@@ -60,6 +60,31 @@ HAVING COUNT(*) > 1
 
 Additional aggregate functions: `COUNT(DISTINCT)`, `ANY_VALUE`, `ARRAY_AGG`, `STRING_AGG`, `COUNTIF`, `LOGICAL_AND`, `LOGICAL_OR`, `BIT_AND`, `BIT_OR`, `BIT_XOR`, `STDDEV`, `STDDEV_SAMP`, `VAR_SAMP`, `VARIANCE`, `ARRAY_CONCAT_AGG`.
 
+#### Aggregate Clauses
+
+All aggregate functions support optional clauses per the [Spanner aggregate function calls](https://cloud.google.com/spanner/docs/reference/standard-sql/aggregate-function-calls) spec:
+
+```sql
+-- DISTINCT
+SELECT COUNT(DISTINCT category) FROM Products
+
+-- IGNORE/RESPECT NULLS (ARRAY_AGG)
+SELECT ARRAY_AGG(val IGNORE NULLS) FROM T
+SELECT ARRAY_AGG(val RESPECT NULLS) FROM T
+
+-- HAVING MAX/MIN
+SELECT ANY_VALUE(name HAVING MAX score) FROM Players
+
+-- ORDER BY with NULLS FIRST/LAST
+SELECT ARRAY_AGG(name ORDER BY score DESC NULLS LAST) FROM Players
+SELECT STRING_AGG(name, ',' ORDER BY name ASC NULLS FIRST) FROM Players
+
+-- LIMIT
+SELECT ARRAY_AGG(name ORDER BY score LIMIT 5) FROM Players
+SELECT STRING_AGG(name, ',' ORDER BY name LIMIT 3) FROM Players
+SELECT ARRAY_CONCAT_AGG(tags ORDER BY priority LIMIT 2) FROM Posts
+```
+
 ### Subqueries
 
 ```sql
