@@ -1,10 +1,10 @@
 # What's New in 1.0
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
+> **Applies to**: InMemoryEmulator.Spanner v1.0.0+
 
 ## Overview
 
-Version 1.0 marks the first stable release of Spanner.InMemoryEmulator, delivering a comprehensive in-process fake for the Google Cloud Spanner gRPC API with over 5,000 integration tests and 300+ unit tests.
+Version 1.0 marks the first stable release of InMemoryEmulator.Spanner, delivering a comprehensive in-process fake for the Google Cloud Spanner gRPC API with over 5,000 integration tests and 300+ unit tests.
 
 ### Highlights
 

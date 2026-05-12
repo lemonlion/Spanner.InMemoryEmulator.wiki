@@ -1,6 +1,6 @@
 # Setup Guide
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
+> **Applies to**: InMemoryEmulator.Spanner v1.0.0+
 
 ## Overview
 
@@ -11,7 +11,7 @@ This guide covers detailed installation, project configuration, and DI registrat
 ### NuGet Package
 
 ```bash
-dotnet add package Spanner.InMemoryEmulator
+dotnet add package InMemoryEmulator.Spanner
 ```
 
 ### Prerequisites
@@ -30,7 +30,7 @@ Add the package to your test project:
 
 ```xml
 <ItemGroup>
-    <PackageReference Include="Spanner.InMemoryEmulator" Version="1.0.*" />
+    <PackageReference Include="InMemoryEmulator.Spanner" Version="1.0.*" />
 </ItemGroup>
 ```
 

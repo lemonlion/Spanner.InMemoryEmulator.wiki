@@ -1,6 +1,6 @@
 # Getting Started
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
+> **Applies to**: InMemoryEmulator.Spanner v1.0.0+
 
 ## Overview
 
@@ -14,13 +14,13 @@ This guide walks you through installing the package and running your first in-me
 ## Step 1: Install the NuGet Package
 
 ```bash
-dotnet add package Spanner.InMemoryEmulator
+dotnet add package InMemoryEmulator.Spanner
 ```
 
 ## Step 2: Create a Fake Server
 
 ```csharp
-using Spanner.InMemoryEmulator;
+using InMemoryEmulator.Spanner;
 
 // Create and start the fake server
 using var server = new FakeSpannerServer();

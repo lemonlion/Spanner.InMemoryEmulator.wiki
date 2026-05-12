@@ -1,6 +1,6 @@
 # Feature Comparison
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.19+
+> **Applies to**: InMemoryEmulator.Spanner v1.0.19+
 
 ## In-Memory Emulator vs Docker Emulator vs Cloud Spanner
 

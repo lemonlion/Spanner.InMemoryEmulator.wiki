@@ -1,7 +1,7 @@
-# Spanner.InMemoryEmulator
+# InMemoryEmulator.Spanner
 
-[![NuGet](https://img.shields.io/nuget/v/Spanner.InMemoryEmulator.svg)](https://www.nuget.org/packages/Spanner.InMemoryEmulator)
-[![Build](https://github.com/lemonlion/Spanner.InMemoryEmulator/actions/workflows/build.yml/badge.svg)](https://github.com/lemonlion/Spanner.InMemoryEmulator/actions)
+[![NuGet](https://img.shields.io/nuget/v/InMemoryEmulator.Spanner.svg)](https://www.nuget.org/packages/InMemoryEmulator.Spanner)
+[![Build](https://github.com/lemonlion/InMemoryEmulator.Spanner/actions/workflows/build.yml/badge.svg)](https://github.com/lemonlion/InMemoryEmulator.Spanner/actions)
 
 An in-process fake for the [Google Cloud Spanner .NET SDK](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Spanner.Data/latest) (`Google.Cloud.Spanner.Data`).
 
@@ -9,14 +9,14 @@ An in-process fake for the [Google Cloud Spanner .NET SDK](https://cloud.google.
 
 ## What Is It?
 
-Spanner.InMemoryEmulator provides an in-process fake implementation of Google Cloud Spanner that your existing `SpannerConnection` code can talk to without any production code changes. It implements the Spanner gRPC API in-memory, so the real SDK sends requests to a localhost gRPC server backed by in-memory storage.
+InMemoryEmulator.Spanner provides an in-process fake implementation of Google Cloud Spanner that your existing `SpannerConnection` code can talk to without any production code changes. It implements the Spanner gRPC API in-memory, so the real SDK sends requests to a localhost gRPC server backed by in-memory storage.
 
 This is the direct analog of [CosmosDB.InMemoryEmulator](https://github.com/lemonlion/CosmosDB.InMemoryEmulator) for Google Cloud Spanner.
 
 ## Install
 
 ```bash
-dotnet add package Spanner.InMemoryEmulator
+dotnet add package InMemoryEmulator.Spanner
 ```
 
 ## Three Integration Layers

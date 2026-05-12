@@ -1,6 +1,6 @@
 # Migration Guide
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
+> **Applies to**: InMemoryEmulator.Spanner v1.0.0+
 
 ## Migrating from Docker Spanner Emulator
 
@@ -37,7 +37,7 @@ using var connection = server.CreateConnection();
 
 ### Step-by-Step Migration
 
-1. **Add NuGet package**: `dotnet add package Spanner.InMemoryEmulator`
+1. **Add NuGet package**: `dotnet add package InMemoryEmulator.Spanner`
 2. **Remove Docker dependency**: Delete docker-compose service or CI Docker configuration
 3. **Replace connection setup**: Use `FakeSpannerServer.CreateConnection()` instead of environment variables
 4. **Move schema setup**: Use `server.Database.ExecuteDdl()` instead of REST API calls

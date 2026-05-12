@@ -1,6 +1,6 @@
 # SQL Queries
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.10+
+> **Applies to**: InMemoryEmulator.Spanner v1.0.10+
 
 ## Overview
 

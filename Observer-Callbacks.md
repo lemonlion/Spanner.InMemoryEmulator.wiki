@@ -1,6 +1,6 @@
 # Observer Callbacks
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.20+
+> **Applies to**: InMemoryEmulator.Spanner v1.0.20+
 
 ## Overview
 

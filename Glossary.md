@@ -1,6 +1,6 @@
 # Glossary
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
+> **Applies to**: InMemoryEmulator.Spanner v1.0.0+
 
 ## Spanner-Specific Terms
 

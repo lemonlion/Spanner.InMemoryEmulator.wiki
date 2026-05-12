@@ -1,6 +1,6 @@
 # Fault Injection
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.0+
+> **Applies to**: InMemoryEmulator.Spanner v1.0.0+
 
 ## Overview
 
@@ -12,7 +12,7 @@ The `FaultInjector` class provides convenience factory methods:
 
 ```csharp
 using Grpc.Core;
-using Spanner.InMemoryEmulator;
+using InMemoryEmulator.Spanner;
 
 // Fail every call
 server.Service.FaultInjector = FaultInjector.Always(StatusCode.Unavailable);

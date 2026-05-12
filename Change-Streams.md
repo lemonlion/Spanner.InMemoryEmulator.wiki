@@ -1,6 +1,6 @@
 # Change Streams
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.18+
+> **Applies to**: InMemoryEmulator.Spanner v1.0.18+
 
 ## Overview
 

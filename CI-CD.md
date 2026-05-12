@@ -1,6 +1,6 @@
 # CI/CD
 
-> **Applies to**: Spanner.InMemoryEmulator v1.0.4+
+> **Applies to**: InMemoryEmulator.Spanner v1.0.4+
 
 ## Overview
 
@@ -94,7 +94,7 @@ dotnet test
 # Against Go emulator (requires Docker)
 pwsh scripts/start-emulator.ps1
 $env:SPANNER_TEST_TARGET = "Emulator"
-dotnet test tests/Spanner.InMemoryEmulator.Tests.Integration --filter "Target!=InMemoryOnly&Target!=GoEmulatorUnsupported"
+dotnet test tests/InMemoryEmulator.Spanner.Tests.Integration --filter "Target!=InMemoryOnly&Target!=GoEmulatorUnsupported"
 
 # Against real Cloud Spanner
 $env:SPANNER_TEST_TARGET = "CloudSpanner"
@@ -102,7 +102,7 @@ $env:GCP_PROJECT_ID = "your-project"
 $env:SPANNER_INSTANCE_ID = "your-instance"
 $env:SPANNER_DATABASE_ID = "test-manual"
 $env:GOOGLE_APPLICATION_CREDENTIALS = "path/to/sa-key.json"
-dotnet test tests/Spanner.InMemoryEmulator.Tests.Integration --filter "Target!=InMemoryOnly"
+dotnet test tests/InMemoryEmulator.Spanner.Tests.Integration --filter "Target!=InMemoryOnly"
 ```
 
 ## See Also

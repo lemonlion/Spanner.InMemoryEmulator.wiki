@@ -1,6 +1,6 @@
 # Beta
 
-> **Note**: Spanner.InMemoryEmulator is now **stable** at v1.0.5. This page is retained for historical reference.
+> **Note**: InMemoryEmulator.Spanner is now **stable** at v1.0.5. This page is retained for historical reference.
 
 ## Pre-Release History
 
@@ -21,6 +21,6 @@ See [What's New in 1.0](Whats-New-In-1.0) for the full feature set and the [Feat
 
 ### Reporting Issues
 
-- **Bugs**: Open an issue on [GitHub](https://github.com/lemonlion/Spanner.InMemoryEmulator/issues)
+- **Bugs**: Open an issue on [GitHub](https://github.com/lemonlion/InMemoryEmulator.Spanner/issues)
 - **Feature requests**: Open an issue with the `enhancement` label
 - **Behavioral divergences**: If you find a case where the emulator behaves differently from real Spanner, please report it
